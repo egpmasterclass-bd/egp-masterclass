@@ -4,324 +4,734 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>e-GP Masterclass Bangladesh</title>
-<meta name="description" content="Learn Bangladesh e-GP procurement step by step in Bangla and English.">
+<meta name="description" content="e-GP Masterclass Bangladesh - Learn Electronic Government Procurement step by step in Bangla and English.">
+<title>e-GP Masterclass Bangladesh | Learn e-GP</title>
+
 <style>
-:root {
-  --navy: #101d35;
-  --navy2: #172b4d;
-  --teal: #12b8a6;
-  --gold: #f3bd54;
-  --light: #f4f7fb;
-  --white: #ffffff;
-  --text: #24334a;
+:root{
+  --navy:#101d35;
+  --navy2:#192b49;
+  --teal:#12b8a6;
+  --teal-dark:#078f83;
+  --gold:#f3bd54;
+  --bg:#f2f5fa;
+  --white:#fff;
+  --text:#25334a;
+  --muted:#68778d;
+  --border:#e1e7ef;
+  --shadow:0 9px 28px rgba(16,29,53,.09);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: Arial, "Noto Sans Bengali", sans-serif;
-  background: var(--light);
-  color: var(--text);
-  line-height: 1.7;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
 }
-header {
-  background: var(--navy);
-  color: white;
-  padding: 16px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+.navbar{
+  background:var(--navy);
+  padding:14px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 15px rgba(0,0,0,.12);
 }
-.logo { font-size: 21px; font-weight: 800; }
-.logo span { color: var(--gold); }
-nav { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
+.logo{
+  color:white;
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:.4px;
 }
-nav a:hover { color: var(--gold); }
-.lang button {
-  border: 1px solid var(--teal);
-  background: transparent;
-  color: white;
-  padding: 7px 13px;
-  border-radius: 20px;
-  cursor: pointer;
-  margin-left: 4px;
+.logo span{color:var(--gold)}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  color:#d5dfec;
+  font-size:13px;
+  font-weight:700;
 }
-.lang button.active { background: var(--teal); color: var(--navy); }
-.hero {
-  background: linear-gradient(120deg, #101d35, #1b4260);
-  color: white;
-  padding: 85px 8%;
-  text-align: center;
+.nav-links a:hover{color:var(--gold)}
+.nav-button{
+  background:var(--teal);
+  color:#fff;
+  border:0;
+  padding:9px 15px;
+  border-radius:8px;
+  font-weight:800;
+  cursor:pointer;
 }
-.hero .tag {
-  color: var(--gold);
-  font-weight: bold;
-  letter-spacing: 2px;
-  font-size: 13px;
+.nav-button:hover{background:var(--teal-dark)}
+
+.hero{
+  background:linear-gradient(125deg,#101d35 0%,#192b49 57%,#087f7b 100%);
+  color:white;
+  padding:82px 6% 85px;
+  position:relative;
+  overflow:hidden;
 }
-.hero h1 {
-  font-size: clamp(32px, 5vw, 54px);
-  line-height: 1.2;
-  margin: 18px auto;
-  max-width: 850px;
+.hero:before{
+  content:"";
+  position:absolute;
+  width:400px;
+  height:400px;
+  border:55px solid rgba(255,255,255,.045);
+  border-radius:50%;
+  right:4%;
+  top:-180px;
 }
-.hero p {
-  max-width: 700px;
-  margin: 0 auto 28px;
-  color: #dce7f3;
-  font-size: 17px;
+.hero:after{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  background:rgba(243,189,84,.09);
+  border-radius:50%;
+  right:28%;
+  bottom:-160px;
 }
-.btn {
-  display: inline-block;
-  background: var(--teal);
-  color: #071d2c;
-  padding: 12px 25px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-  margin: 5px;
-  transition: .2s;
+.hero-inner{
+  max-width:1180px;
+  margin:auto;
+  position:relative;
+  z-index:1;
 }
-.btn:hover { transform: translateY(-3px); background: #40d5c4; }
-.btn.secondary {
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--gold);
+.hero-label{
+  display:inline-block;
+  padding:7px 16px;
+  border-radius:30px;
+  background:rgba(18,184,166,.15);
+  border:1px solid rgba(18,184,166,.55);
+  color:#6ce5d8;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.3px;
 }
-section { padding: 65px 8%; }
-.section-title { text-align: center; margin-bottom: 35px; }
-.section-title h2 { color: var(--navy); font-size: 30px; }
-.section-title p { color: #65748b; margin-top: 8px; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 22px;
+.hero h1{
+  font-size:clamp(35px,5.5vw,59px);
+  line-height:1.12;
+  margin:22px 0 17px;
+  max-width:800px;
 }
-.card {
-  background: white;
-  padding: 27px;
-  border-radius: 13px;
-  box-shadow: 0 5px 22px rgba(16,29,53,.07);
-  border: 1px solid #e7edf4;
-  transition: .25s;
+.hero h1 span{color:var(--gold)}
+.hero p{
+  max-width:700px;
+  color:#d4dfed;
+  font-size:16px;
+  line-height:1.8;
 }
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(16,29,53,.12);
+.hero-buttons{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:28px;
 }
-.icon { font-size: 35px; margin-bottom: 12px; }
-.card h3 { color: var(--navy); margin-bottom: 9px; font-size: 19px; }
-.card p { color: #68778d; font-size: 14px; margin-bottom: 18px; }
-.card a {
-  color: #078e83;
-  text-decoration: none;
-  font-weight: bold;
+.primary-btn,.secondary-btn{
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:800;
+  transition:.2s;
 }
-.card a:hover { text-decoration: underline; }
-.about {
-  background: white;
-  text-align: center;
+.primary-btn{
+  background:var(--gold);
+  color:var(--navy);
 }
-.about-content { max-width: 800px; margin: auto; }
-.about-content p { color: #617087; margin-top: 12px; }
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 15px;
-  margin-top: 30px;
+.primary-btn:hover{background:#ffd47d;transform:translateY(-2px)}
+.secondary-btn{
+  border:1px solid rgba(255,255,255,.45);
+  color:white;
+  background:rgba(255,255,255,.07);
 }
-.stat {
-  background: var(--navy);
-  color: white;
-  padding: 22px;
-  border-radius: 10px;
+.secondary-btn:hover{background:rgba(255,255,255,.16)}
+.hero-features{
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px;
+  margin-top:35px;
+  color:#d6e0ed;
+  font-size:13px;
 }
-.stat strong { display: block; color: var(--gold); font-size: 25px; }
-.cta {
-  background: var(--navy2);
-  color: white;
-  text-align: center;
+.hero-features span{display:flex;align-items:center;gap:8px}
+.hero-features b{color:var(--gold)}
+
+.stats{
+  max-width:1050px;
+  margin:-34px auto 0;
+  padding:0 20px;
+  position:relative;
+  z-index:5;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
 }
-.cta h2 { font-size: 28px; margin-bottom: 10px; }
-.cta p { color: #d6e1ed; margin-bottom: 20px; }
-footer {
-  background: #0a1426;
-  color: #bdc8d7;
-  text-align: center;
-  padding: 25px 8%;
-  font-size: 13px;
+.stat-card{
+  background:white;
+  padding:22px 15px;
+  border-radius:13px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
 }
-footer strong { color: var(--gold); }
-[lang="bn"] { font-family: "Noto Sans Bengali", Arial, sans-serif; }
-@media(max-width:650px) {
-  header { justify-content: center; text-align: center; }
-  nav { justify-content: center; gap: 13px; }
-  .hero { padding: 65px 6%; }
-  section { padding: 48px 6%; }
+.stat-card h2{
+  color:var(--teal-dark);
+  font-size:27px;
+  margin:0;
+}
+.stat-card p{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  margin:3px 0 0;
+}
+
+.section{
+  max-width:1180px;
+  margin:65px auto;
+  padding:0 22px;
+}
+.section-heading{text-align:center;margin-bottom:33px}
+.section-tag{
+  display:inline-block;
+  background:#e2f7f3;
+  color:#078f83;
+  border-radius:30px;
+  padding:6px 14px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.section-heading h2{
+  color:var(--navy);
+  font-size:clamp(25px,3vw,34px);
+  margin:12px 0 7px;
+}
+.section-heading p{
+  color:var(--muted);
+  font-size:14px;
+  margin:0 auto;
+  max-width:650px;
+}
+
+.course-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.course-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 5px 18px rgba(16,29,53,.055);
+  transition:.25s;
+  display:flex;
+  flex-direction:column;
+}
+.course-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow);
+  border-color:#b8e8e1;
+}
+.course-banner{
+  height:135px;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+  overflow:hidden;
+}
+.course-banner:after{
+  content:"";
+  position:absolute;
+  width:150px;
+  height:150px;
+  border:25px solid rgba(255,255,255,.12);
+  border-radius:50%;
+  right:-35px;
+  top:-65px;
+}
+.banner-1{background:linear-gradient(120deg,#101d35,#294a70)}
+.banner-2{background:linear-gradient(120deg,#087e79,#13b7a6)}
+.banner-3{background:linear-gradient(120deg,#a66c13,#f3bd54)}
+.banner-4{background:linear-gradient(120deg,#543a8e,#9270d2)}
+.banner-5{background:linear-gradient(120deg,#a33b54,#e87979)}
+.course-number{
+  color:white;
+  font-size:38px;
+  font-weight:900;
+  opacity:.9;
+  position:relative;
+  z-index:1;
+}
+.course-icon{
+  font-size:39px;
+  position:relative;
+  z-index:1;
+}
+.course-content{
+  padding:21px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.course-level{
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:var(--teal-dark);
+  text-transform:uppercase;
+}
+.course-content h3{
+  color:var(--navy);
+  font-size:18px;
+  line-height:1.35;
+  margin:9px 0 8px;
+}
+.course-content p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin:0 0 17px;
+  flex:1;
+}
+.course-meta{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-top:1px solid #edf0f4;
+  padding-top:13px;
+  color:#718096;
+  font-size:11px;
+  margin-bottom:15px;
+}
+.course-link{
+  display:block;
+  text-align:center;
+  padding:11px 14px;
+  background:var(--navy);
+  color:white;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:800;
+  transition:.2s;
+}
+.course-link:hover{background:var(--teal-dark)}
+
+.about-section{
+  background:white;
+  padding:65px 6%;
+  margin-top:70px;
+}
+.about-inner{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;
+  align-items:center;
+}
+.about-text h2{
+  color:var(--navy);
+  font-size:30px;
+  margin:12px 0;
+}
+.about-text p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+.about-box{
+  background:linear-gradient(140deg,#101d35,#1c3a5e);
+  padding:30px;
+  border-radius:16px;
+  color:white;
+  box-shadow:var(--shadow);
+}
+.about-box h3{color:var(--gold);margin:0 0 15px;font-size:20px}
+.about-point{
+  display:flex;
+  gap:11px;
+  align-items:flex-start;
+  margin:13px 0;
+  color:#d8e2ee;
+  font-size:13px;
+}
+.about-point b{color:#65dfd2}
+
+.resource-section{
+  max-width:1100px;
+  margin:65px auto;
+  padding:0 22px;
+}
+.resource-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.resource-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:22px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  box-shadow:0 5px 15px rgba(16,29,53,.04);
+  transition:.2s;
+}
+.resource-card:hover{border-color:var(--teal);transform:translateY(-3px)}
+.resource-icon{
+  width:50px;height:50px;
+  border-radius:13px;
+  display:grid;place-items:center;
+  background:#e5f8f5;
+  font-size:23px;
+  flex-shrink:0;
+}
+.resource-card h3{color:var(--navy);font-size:15px;margin:0 0 4px}
+.resource-card p{color:var(--muted);font-size:12px;margin:0}
+.resource-arrow{margin-left:auto;color:var(--teal-dark);font-size:20px}
+
+.cta{
+  margin:65px 6%;
+  padding:40px 25px;
+  background:linear-gradient(120deg,#101d35,#087f7b);
+  border-radius:17px;
+  text-align:center;
+  color:white;
+}
+.cta h2{font-size:27px;margin:0 0 8px}
+.cta p{color:#d2e0e8;font-size:14px;margin:0 0 20px}
+
+.footer{
+  background:#0b172b;
+  color:#aebdd0;
+  text-align:center;
+  padding:36px 20px;
+  font-size:12px;
+}
+.footer strong{color:var(--gold);font-size:15px}
+.footer p{margin:7px 0}
+.footer a{color:#65dfd2}
+.footer-links{margin:15px 0}
+.footer-links a{margin:0 10px}
+
+@media(max-width:900px){
+  .course-grid{grid-template-columns:repeat(2,1fr)}
+  .about-inner{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .navbar{padding:13px 4%}
+  .logo{font-size:15px}
+  .nav-links{gap:10px;font-size:11px}
+  .nav-links a:nth-child(2){display:none}
+  .nav-button{padding:8px 10px;font-size:11px}
+  .hero{padding:58px 6% 65px}
+  .hero h1{font-size:37px}
+  .hero p{font-size:14px}
+  .hero-features{gap:12px;font-size:11px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px;padding:0 10px}
+  .stat-card{padding:15px 5px}
+  .stat-card h2{font-size:21px}
+  .stat-card p{font-size:10px}
+  .section{margin:48px auto;padding:0 14px}
+  .course-grid{grid-template-columns:1fr}
+  .course-banner{height:115px}
+  .about-section{padding:45px 6%}
+  .resource-grid{grid-template-columns:1fr}
+  .cta{margin:45px 4%;padding:32px 18px}
+  .cta h2{font-size:22px}
 }
 </style>
 </head>
+
 <body>
 
-<header>
-  <div class="logo">e-GP <span>MASTERCLASS</span></div>
-  <nav>
-    <a href="#home" data-en="Home" data-bn="হোম">Home</a>
-    <a href="#courses" data-en="Courses" data-bn="কোর্সসমূহ">Courses</a>
-    <a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a>
-    <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
-    <div class="lang">
-      <button id="enBtn" class="active" onclick="setLanguage('en')">EN</button>
-      <button id="bnBtn" onclick="setLanguage('bn')">বাংলা</button>
-    </div>
+<header class="navbar">
+  <a class="logo" href="index.html">e-GP <span>MASTERCLASS</span></a>
+
+  <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#about">About</a>
+    <a href="#resources">Resources</a>
   </nav>
+
+  <button class="nav-button" onclick="toggleLanguage()" id="languageBtn">বাংলা</button>
 </header>
 
-<main>
 <section class="hero" id="home">
-  <div class="tag" data-en="BANGLADESH E-GOVERNMENT PROCUREMENT"
-       data-bn="বাংলাদেশ ই-গভর্নমেন্ট প্রকিউরমেন্ট">BANGLADESH E-GOVERNMENT PROCUREMENT</div>
+  <div class="hero-inner">
+    <span class="hero-label">BANGLADESH · PUBLIC PROCUREMENT LEARNING</span>
 
-  <h1 data-en="Master e-GP Procurement Step by Step"
-      data-bn="ধাপে ধাপে শিখুন e-GP Procurement">
-    Master e-GP Procurement Step by Step
-  </h1>
+    <h1>
+      Master the Art of<br>
+      <span>e-GP Procurement</span>
+    </h1>
 
-  <p data-en="A practical learning platform for understanding Bangladesh's electronic Government Procurement system — from registration to contract management."
-     data-bn="বাংলাদেশের সরকারি ই-জিপি পদ্ধতি সহজভাবে শেখার একটি ব্যবহারিক প্ল্যাটফর্ম। রেজিস্ট্রেশন থেকে Contract Management পর্যন্ত শিখুন ধাপে ধাপে।">
-    A practical learning platform for understanding Bangladesh's electronic Government Procurement system — from registration to contract management.
-  </p>
-
-  <a href="#courses" class="btn" data-en="Explore Courses →" data-bn="কোর্স দেখুন →">Explore Courses →</a>
-  <a href="fundamentals.html" class="btn secondary" data-en="Start Learning" data-bn="শেখা শুরু করুন">Start Learning</a>
-</section>
-
-<section id="courses">
-  <div class="section-title">
-    <h2 data-en="Explore Learning Modules" data-bn="শিক্ষণীয় বিষয়সমূহ">Explore Learning Modules</h2>
-    <p data-en="Build your procurement knowledge with practical lessons."
-       data-bn="ব্যবহারিক পাঠের মাধ্যমে Procurement বিষয়ে দক্ষতা অর্জন করুন।">
-      Build your procurement knowledge with practical lessons.
+    <p>
+      A practical learning platform designed to help you understand
+      Electronic Government Procurement (e-GP) step by step.
+      Learn tender preparation, publishing, evaluation and more
+      in both English and Bangla.
     </p>
-  </div>
 
-  <div class="cards">
-
-    <div class="card">
-      <div class="icon">📘</div>
-      <h3 data-en="e-GP Fundamentals" data-bn="e-GP এর মৌলিক ধারণা">e-GP Fundamentals</h3>
-      <p data-en="Learn registration, login, dashboard navigation and basic e-GP concepts."
-         data-bn="রেজিস্ট্রেশন, লগইন, ড্যাশবোর্ড ব্যবহার এবং e-GP এর মৌলিক বিষয়গুলো শিখুন।">
-        Learn registration, login, dashboard navigation and basic e-GP concepts.
-      </p>
-      <a href="fundamentals.html" data-en="Start Learning →" data-bn="শেখা শুরু করুন →">Start Learning →</a>
+    <div class="hero-buttons">
+      <a href="#courses" class="primary-btn">Explore Courses →</a>
+      <a href="https://www.eprocure.gov.bd/" target="_blank" rel="noopener" class="secondary-btn">Visit Official e-GP Portal ↗</a>
     </div>
 
-    <div class="card">
-      <div class="icon">📝</div>
-      <h3 data-en="Tender Preparation" data-bn="টেন্ডার প্রস্তুতকরণ">Tender Preparation</h3>
-      <p data-en="Understand tender documents, specifications, schedules and preparation."
-         data-bn="টেন্ডার ডকুমেন্ট, স্পেসিফিকেশন, শিডিউল এবং প্রস্তুত প্রক্রিয়া বুঝুন।">
-        Understand tender documents, specifications, schedules and preparation.
-      </p>
-      <a href="fundamentals.html" data-en="Explore Lessons →" data-bn="পাঠ দেখুন →">Explore Lessons →</a>
-    </div>
-
-    <div class="card">
-      <div class="icon">📢</div>
-      <h3 data-en="Tender Publishing" data-bn="টেন্ডার প্রকাশ">Tender Publishing</h3>
-      <p data-en="Learn the tender publishing process and important e-GP settings."
-         data-bn="টেন্ডার প্রকাশের পদ্ধতি এবং গুরুত্বপূর্ণ e-GP সেটিংস শিখুন।">
-        Learn the tender publishing process and important e-GP settings.
-      </p>
-      <a href="fundamentals.html" data-en="Explore Lessons →" data-bn="পাঠ দেখুন →">Explore Lessons →</a>
-    </div>
-
-    <div class="card">
-      <div class="icon">📊</div>
-      <h3 data-en="Tender Evaluation" data-bn="টেন্ডার মূল্যায়ন">Tender Evaluation</h3>
-      <p data-en="Understand TEC activities, responsiveness and evaluation procedures."
-         data-bn="TEC কার্যক্রম, Responsiveness এবং মূল্যায়ন পদ্ধতি বুঝুন।">
-        Understand TEC activities, responsiveness and evaluation procedures.
-      </p>
-      <a href="fundamentals.html" data-en="Explore Lessons →" data-bn="পাঠ দেখুন →">Explore Lessons →</a>
-    </div>
-
-    <div class="card">
-      <div class="icon">📑</div>
-      <h3 data-en="NOA & Contract" data-bn="NOA ও চুক্তি">NOA & Contract</h3>
-      <p data-en="Learn Notification of Award, Performance Security and Contract Agreement."
-         data-bn="Notification of Award, Performance Security এবং Contract Agreement শিখুন।">
-        Learn Notification of Award, Performance Security and Contract Agreement.
-      </p>
-      <a href="fundamentals.html" data-en="Explore Lessons →" data-bn="পাঠ দেখুন →">Explore Lessons →</a>
-    </div>
-
-    <div class="card">
-      <div class="icon">📦</div>
-      <h3 data-en="Contract Management" data-bn="চুক্তি ব্যবস্থাপনা">Contract Management</h3>
-      <p data-en="Understand delivery, inspection, payment and contract completion."
-         data-bn="পণ্য সরবরাহ, Inspection, Payment এবং Contract Completion বুঝুন।">
-        Understand delivery, inspection, payment and contract completion.
-      </p>
-      <a href="fundamentals.html" data-en="Explore Lessons →" data-bn="পাঠ দেখুন →">Explore Lessons →</a>
-    </div>
-
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="about-content">
-    <div class="section-title">
-      <h2 data-en="About e-GP Masterclass" data-bn="e-GP Masterclass সম্পর্কে">About e-GP Masterclass</h2>
-    </div>
-    <p data-en="e-GP Masterclass Bangladesh is an independent educational initiative designed to make electronic public procurement easier to understand through structured lessons, practical examples and learning resources."
-       data-bn="e-GP Masterclass Bangladesh একটি স্বাধীন শিক্ষামূলক উদ্যোগ। সহজ পাঠ, ব্যবহারিক উদাহরণ এবং শেখার উপকরণের মাধ্যমে সরকারি ই-জিপি পদ্ধতি বোঝাকে সহজ করাই এর উদ্দেশ্য।">
-      e-GP Masterclass Bangladesh is an independent educational initiative designed to make electronic public procurement easier to understand through structured lessons, practical examples and learning resources.
-    </p>
-    <div class="stats">
-      <div class="stat"><strong>100%</strong><span data-en="Free Learning" data-bn="সম্পূর্ণ ফ্রি">Free Learning</span></div>
-      <div class="stat"><strong>02</strong><span data-en="Languages" data-bn="ভাষা">Languages</span></div>
-      <div class="stat"><strong>24/7</strong><span data-en="Online Access" data-bn="অনলাইন সুবিধা">Online Access</span></div>
+    <div class="hero-features">
+      <span><b>◆</b> Step-by-Step Lessons</span>
+      <span><b>◆</b> English & বাংলা</span>
+      <span><b>◆</b> Practical Examples</span>
+      <span><b>◆</b> Free Learning</span>
     </div>
   </div>
 </section>
 
-<section class="cta" id="contact">
-  <h2 data-en="Ready to Start Learning?" data-bn="শেখা শুরু করতে প্রস্তুত?">Ready to Start Learning?</h2>
-  <p data-en="Begin your e-GP learning journey today."
-     data-bn="আজই শুরু করুন আপনার e-GP শেখার যাত্রা।">
-    Begin your e-GP learning journey today.
-  </p>
-  <a href="fundamentals.html" class="btn" data-en="Start Free Course →" data-bn="ফ্রি কোর্স শুরু করুন →">Start Free Course →</a>
-</section>
-</main>
+<div class="stats">
+  <div class="stat-card">
+    <h2>05</h2>
+    <p>Learning Courses</p>
+  </div>
+  <div class="stat-card">
+    <h2>38</h2>
+    <p>Learning Lessons</p>
+  </div>
+  <div class="stat-card">
+    <h2>100%</h2>
+    <p>Free Access</p>
+  </div>
+</div>
 
-<footer>
-  <p><strong>e-GP MASTERCLASS BANGLADESH</strong></p>
-  <p data-en="Independent educational initiative. Not an official government website."
-     data-bn="স্বাধীন শিক্ষামূলক উদ্যোগ। এটি কোনো সরকারি ওয়েবসাইট নয়।">
-    Independent educational initiative. Not an official government website.
-  </p>
-  <p>© 2026 e-GP Masterclass Bangladesh | All Rights Reserved</p>
+<section class="section" id="courses">
+  <div class="section-heading">
+    <span class="section-tag">OUR LEARNING PROGRAM</span>
+    <h2>Explore Our Courses</h2>
+    <p>Build your e-GP knowledge through structured courses, practical examples and self-assessment quizzes.</p>
+  </div>
+
+  <div class="course-grid">
+
+    <article class="course-card">
+      <div class="course-banner banner-1">
+        <span class="course-number">01</span>
+        <span class="course-icon">📘</span>
+      </div>
+      <div class="course-content">
+        <span class="course-level">BEGINNER LEVEL</span>
+        <h3>e-GP Fundamentals</h3>
+        <p>Understand the basics of Electronic Government Procurement, e-GP registration, user roles, tender workflow and the online procurement environment.</p>
+        <div class="course-meta">
+          <span>📚 10 Lessons</span>
+          <span>🌐 English & বাংলা</span>
+        </div>
+        <a href="fundamentals.html" class="course-link">Start Learning →</a>
+      </div>
+    </article>
+
+    <article class="course-card">
+      <div class="course-banner banner-2">
+        <span class="course-number">02</span>
+        <span class="course-icon">📝</span>
+      </div>
+      <div class="course-content">
+        <span class="course-level">BEGINNER LEVEL</span>
+        <h3>Tender Preparation</h3>
+        <p>Learn how to prepare tender documents, define requirements, prepare technical specifications, estimate costs and organize procurement information.</p>
+        <div class="course-meta">
+          <span>📚 7 Lessons</span>
+          <span>🌐 English & বাংলা</span>
+        </div>
+        <a href="tender-preparation.html" class="course-link">Start Learning →</a>
+      </div>
+    </article>
+
+    <article class="course-card">
+      <div class="course-banner banner-3">
+        <span class="course-number">03</span>
+        <span class="course-icon">📢</span>
+      </div>
+      <div class="course-content">
+        <span class="course-level">INTERMEDIATE LEVEL</span>
+        <h3>Tender Publishing</h3>
+        <p>Explore the tender publishing process, e-GP data entry, tender notice, schedules, deadlines, publication and important publishing checks.</p>
+        <div class="course-meta">
+          <span>📚 7 Lessons</span>
+          <span>🌐 English & বাংলা</span>
+        </div>
+        <a href="tender-publishing.html" class="course-link">Start Learning →</a>
+      </div>
+    </article>
+
+    <article class="course-card">
+      <div class="course-banner banner-4">
+        <span class="course-number">04</span>
+        <span class="course-icon">⚖️</span>
+      </div>
+      <div class="course-content">
+        <span class="course-level">INTERMEDIATE LEVEL</span>
+        <h3>Tender Evaluation</h3>
+        <p>Learn the fundamentals of tender opening, preliminary examination, technical and financial evaluation, responsiveness and evaluation reporting.</p>
+        <div class="course-meta">
+          <span>📚 7 Lessons</span>
+          <span>🌐 English & বাংলা</span>
+        </div>
+        <a href="tender-evaluation.html" class="course-link">Start Learning →</a>
+      </div>
+    </article>
+
+    <article class="course-card">
+      <div class="course-banner banner-5">
+        <span class="course-number">05</span>
+        <span class="course-icon">📄</span>
+      </div>
+      <div class="course-content">
+        <span class="course-level">ADVANCED LEVEL</span>
+        <h3>NOA & Contract Management</h3>
+        <p>Understand Notification of Award, acceptance, contract signing, security requirements and the essential stages of contract administration.</p>
+        <div class="course-meta">
+          <span>📚 7 Lessons</span>
+          <span>🌐 English & বাংলা</span>
+        </div>
+        <a href="noa-contract-management.html" class="course-link">Start Learning →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <span class="section-tag">ABOUT THE PLATFORM</span>
+      <h2>Learn e-GP with Confidence</h2>
+      <p>
+        e-GP Masterclass Bangladesh is an independent educational
+        initiative created to make public procurement learning
+        easier and more accessible.
+      </p>
+      <p>
+        The platform provides structured lessons in English and
+        Bangla, practical examples, learning progress and quizzes
+        to support users who want to improve their understanding
+        of the electronic procurement process.
+      </p>
+      <p>
+        Whether you are new to e-GP or already involved in
+        procurement activities, you can learn at your own pace.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <h3>Why Learn With Us?</h3>
+      <div class="about-point"><b>✓</b><span>Simple and structured learning modules.</span></div>
+      <div class="about-point"><b>✓</b><span>English and Bangla learning support.</span></div>
+      <div class="about-point"><b>✓</b><span>Practical procurement-related examples.</span></div>
+      <div class="about-point"><b>✓</b><span>Self-assessment quizzes and progress tracking.</span></div>
+      <div class="about-point"><b>✓</b><span>Free access to learning materials.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="resource-section" id="resources">
+  <div class="section-heading">
+    <span class="section-tag">OFFICIAL RESOURCES</span>
+    <h2>Useful Procurement Links</h2>
+    <p>Visit the official websites for authentic procurement information, notices, guidelines and updates.</p>
+  </div>
+
+  <div class="resource-grid">
+    <a class="resource-card" href="https://www.eprocure.gov.bd/" target="_blank" rel="noopener">
+      <div class="resource-icon">🌐</div>
+      <div>
+        <h3>Bangladesh e-GP Portal</h3>
+        <p>Electronic Government Procurement System</p>
+      </div>
+      <span class="resource-arrow">↗</span>
+    </a>
+
+    <a class="resource-card" href="https://www.bppa.gov.bd/" target="_blank" rel="noopener">
+      <div class="resource-icon">🏛️</div>
+      <div>
+        <h3>Bangladesh Public Procurement Authority</h3>
+        <p>Official procurement authority and resources</p>
+      </div>
+      <span class="resource-arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to Start Your e-GP Learning Journey?</h2>
+  <p>Choose a course, learn step by step and improve your procurement knowledge.</p>
+  <a href="#courses" class="primary-btn">Explore All Courses →</a>
+</section>
+
+<footer class="footer">
+  <strong>e-GP MASTERCLASS BANGLADESH</strong>
+  <p>Learn Today. Procure Better Tomorrow.</p>
+
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#about">About</a>
+    <a href="#resources">Resources</a>
+  </div>
+
+  <p>Independent educational initiative for public procurement learning.</p>
+  <p>This website is not an official website of BPPA or the Government of Bangladesh.</p>
+  <p>© 2026 e-GP Masterclass Bangladesh. All rights reserved.</p>
 </footer>
 
 <script>
-function setLanguage(language) {
-  document.documentElement.lang = language;
+let currentLanguage = "en";
 
-  document.querySelectorAll("[data-en]").forEach(function(element) {
-    element.textContent = element.getAttribute("data-" + language);
+function toggleLanguage(){
+  currentLanguage = currentLanguage === "en" ? "bn" : "en";
+
+  document.getElementById("languageBtn").textContent =
+    currentLanguage === "en" ? "বাংলা" : "English";
+
+  const translations = {
+    "Explore Courses →":"কোর্সগুলো দেখুন →",
+    "Visit Official e-GP Portal ↗":"অফিশিয়াল e-GP পোর্টাল ↗",
+    "Explore Our Courses":"আমাদের কোর্সসমূহ",
+    "Start Learning →":"শেখা শুরু করুন →",
+    "Learn e-GP with Confidence":"আত্মবিশ্বাসের সঙ্গে e-GP শিখুন",
+    "Ready to Start Your e-GP Learning Journey?":"আপনার e-GP শেখার যাত্রা শুরু করতে প্রস্তুত?",
+    "Explore All Courses →":"সব কোর্স দেখুন →"
+  };
+
+  document.querySelectorAll("a, h2, h3").forEach(function(element){
+    if(!element.dataset.originalText){
+      element.dataset.originalText = element.textContent;
+    }
+
+    if(currentLanguage === "bn"){
+      const original = element.dataset.originalText.trim();
+      if(translations[original]){
+        element.textContent = translations[original];
+      }
+    }else{
+      if(element.dataset.originalText){
+        element.textContent = element.dataset.originalText;
+      }
+    }
   });
-
-  document.getElementById("enBtn").classList.toggle("active", language === "en");
-  document.getElementById("bnBtn").classList.toggle("active", language === "bn");
 }
 </script>
 
