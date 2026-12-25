@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>e-GP Fundamentals | e-GP Masterclass Bangladesh</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,'Noto Sans Bengali',sans-serif;background:#f3f6fa;color:#20334b;line-height:1.7}
+header{background:#10243c;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:21px;font-weight:bold;color:#43d5bc}
+.logo span{color:white}
+header a{color:white;text-decoration:none}
+.lang button{padding:9px 14px;border:1px solid #43d5bc;background:transparent;color:white;border-radius:6px;cursor:pointer}
+.lang button.active{background:#43d5bc;color:#10243c}
+.hero{background:linear-gradient(120deg,#10243c,#087568);padding:55px 7%;color:white}
+.hero small{color:#f1cb70;letter-spacing:2px}
+.hero h1{font-size:clamp(30px,5vw,44px);margin:12px 0}
+.hero p{max-width:750px;color:#dce9ed}
+.container{max-width:1100px;margin:auto;padding:35px 5%}
+.progressbox,.panel{background:white;border:1px solid #e1e8ef;border-radius:12px;padding:22px;margin-bottom:22px}
+.progressbar{height:10px;background:#e5ebf1;border-radius:10px;overflow:hidden;margin:12px 0}
+.progressfill{height:100%;width:0;background:#079b83;transition:.3s}
+.modules{display:grid;grid-template-columns:1fr;gap:13px}
+details{background:white;border:1px solid #dce5ed;border-radius:10px;overflow:hidden}
+summary{padding:18px;cursor:pointer;font-weight:bold;color:#123b52;list-style:none}
+summary:after{content:"＋";float:right;color:#078b7b}
+details[open] summary:after{content:"−"}
+.lesson{padding:20px;border-top:1px solid #e5ebf1}
+.lesson h3{color:#087d70;margin:15px 0 7px}
+.lesson p,.lesson li{font-size:14px;color:#53647a;margin-bottom:8px}
+.lesson ul{padding-left:22px}
+.term{background:#eaf6f3;padding:12px;border-radius:7px;margin:12px 0;font-size:14px}
+.exercise{background:#fff8e6;border-left:4px solid #e9bb4c;padding:14px;margin-top:15px;border-radius:5px;font-size:14px}
+.badge{display:inline-block;background:#e7f4f1;color:#087967;padding:4px 10px;border-radius:20px;font-size:12px;margin-bottom:8px}
+.btn{background:#087e70;color:white;border:0;border-radius:7px;padding:12px 20px;cursor:pointer;margin-top:12px}
+.btn:hover{background:#075c55}
+.quiz-question{padding:17px 0;border-bottom:1px solid #e5ebf1}
+.quiz-question label{display:block;font-size:14px;margin:8px 0;cursor:pointer}
+.result{font-weight:bold;margin-top:15px}
+.resources a{display:block;color:#087d70;margin:10px 0;overflow-wrap:anywhere}
+footer{background:#10243c;color:white;text-align:center;padding:25px}
+.bn{display:none}
+body.bangla .bn{display:block}
+body.bangla .en{display:none}
+@media(min-width:750px){.modules{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="index.html">e-GP <span>MASTERCLASS</span></a>
+<div class="lang">
+<button id="enBtn" class="active" onclick="setLang('en')">English</button>
+<button id="bnBtn" onclick="setLang('bn')">বাংলা</button>
+</div>
+</header>
+
+<section class="hero">
+<small>COURSE 01 | BEGINNER LEVEL</small>
+<div class="en">
+<h1>e-GP Fundamentals</h1>
+<p>Learn the basic concepts, stakeholders, portal structure, registration and overall procurement lifecycle of Bangladesh e-GP.</p>
+</div>
+<div class="bn">
+<h1>ই-জিপি মৌলিক ধারণা</h1>
+<p>বাংলাদেশের e-GP ব্যবস্থার মৌলিক ধারণা, সংশ্লিষ্ট পক্ষসমূহ, পোর্টাল, নিবন্ধন এবং সরকারি ক্রয় প্রক্রিয়ার সামগ্রিক ধাপগুলো শিখুন।</p>
+</div>
+</section>
+
+<main class="container">
+
+<section class="progressbox">
+<div class="en">
+<h2>Your Learning Progress</h2>
+<p>Complete the lessons one by one.</p>
+</div>
+<div class="bn">
+<h2>আপনার শেখার অগ্রগতি</h2>
+<p>একটি একটি করে পাঠ সম্পন্ন করুন।</p>
+</div>
+<div id="progressText">0 / 10 Lessons completed</div>
+<div class="progressbar"><div class="progressfill" id="progressFill"></div></div>
+</section>
+
+<div class="panel">
+<div class="en">
+<h2>Course Learning Objectives</h2>
+<p>After completing this course, learners should be able to:</p>
+<ul>
+<li>Explain the purpose and scope of e-GP.</li>
+<li>Identify the major procurement stakeholders.</li>
+<li>Understand the roles of PE, PA and Tenderer.</li>
+<li>Recognize the major stages of electronic procurement.</li>
+<li>Navigate basic registration and dashboard concepts.</li>
+</ul>
+</div>
+<div class="bn">
+<h2>কোর্স শেষে যা শিখবেন</h2>
+<ul>
+<li>e-GP-এর উদ্দেশ্য ও কার্যপরিধি ব্যাখ্যা করতে পারবেন।</li>
+<li>ক্রয় কার্যক্রমের সংশ্লিষ্ট পক্ষসমূহ চিহ্নিত করতে পারবেন।</li>
+<li>PE, PA এবং Tenderer-এর ভূমিকা বুঝতে পারবেন।</li>
+<li>ইলেকট্রনিক ক্রয়ের প্রধান ধাপগুলো জানতে পারবেন।</li>
+<li>নিবন্ধন ও ড্যাশবোর্ডের প্রাথমিক ধারণা পাবেন।</li>
+</ul>
+</div>
+</div>
+
+<h2 style="margin:25px 0 15px">📚 Course Lessons / পাঠসমূহ</h2>
+
+<div class="modules">
+
+<details>
+<summary>01. Introduction to e-GP | e-GP পরিচিতি</summary>
+<div class="lesson">
+<div class="en">
+<h3>What is e-GP?</h3>
+<p>Electronic Government Procurement (e-GP) is a web-based system that enables government agencies and procurement stakeholders to conduct procurement-related activities electronically.</p>
+<h3>Key Objectives</h3>
+<ul>
+<li>Transparency in procurement activities.</li>
+<li>Fair competition and equal access.</li>
+<li>Efficiency and reduced administrative burden.</li>
+<li>Accountability and traceability of procurement records.</li>
+</ul>
+<div class="term"><b>Key Term:</b> e-GP = Electronic Government Procurement.</div>
+</div>
+<div class="bn">
+<h3>e-GP কী?</h3>
+<p>Electronic Government Procurement (e-GP) হলো একটি ওয়েবভিত্তিক ব্যবস্থা, যার মাধ্যমে সরকারি সংস্থা ও ক্রয় কার্যক্রমের সংশ্লিষ্ট পক্ষসমূহ ইলেকট্রনিক পদ্ধতিতে ক্রয়সংক্রান্ত কার্যক্রম সম্পন্ন করে।</p>
+<h3>প্রধান উদ্দেশ্য</h3>
+<ul>
+<li>ক্রয় কার্যক্রমে স্বচ্ছতা নিশ্চিত করা।</li>
+<li>ন্যায্য প্রতিযোগিতা ও সমান সুযোগ সৃষ্টি।</li>
+<li>কার্যকারিতা বৃদ্ধি এবং প্রশাসনিক জটিলতা হ্রাস।</li>
+<li>জবাবদিহিতা ও ক্রয়সংক্রান্ত রেকর্ড সংরক্ষণ।</li>
+</ul>
+<div class="term"><b>গুরুত্বপূর্ণ শব্দ:</b> e-GP = Electronic Government Procurement বা ইলেকট্রনিক সরকারি ক্রয়।</div>
+</div>
+<div class="exercise"><b>Practical Task:</b> Visit the official e-GP portal and explore its public procurement information.</div>
+</div>
+</details>
+
+<details>
+<summary>02. Public Procurement in Bangladesh | বাংলাদেশে সরকারি ক্রয়</summary>
+<div class="lesson">
+<div class="en">
+<h3>Legal Framework</h3>
+<p>Public procurement in Bangladesh is governed by the Public Procurement Act, 2006, as amended, and the Public Procurement Rules, 2025, which became effective on 28 September 2025.</p>
+<p>The Bangladesh e-GP Guidelines (Revised), 2025 provide guidance for using the electronic procurement system.</p>
+<h3>Why are rules important?</h3>
+<ul>
+<li>They establish the legal procurement framework.</li>
+<li>They guide procurement planning and processing.</li>
+<li>They define responsibilities and procedural requirements.</li>
+</ul>
+</div>
+<div class="bn">
+<h3>আইনগত কাঠামো</h3>
+<p>বাংলাদেশে সরকারি ক্রয় কার্যক্রম পরিচালিত হয় Public Procurement Act, 2006 (সংশোধিত) এবং Public Procurement Rules, 2025 অনুযায়ী। PPR 2025 কার্যকর হয়েছে ২৮ সেপ্টেম্বর ২০২৫ তারিখে।</p>
+<p>ইলেকট্রনিক ক্রয় ব্যবস্থার ব্যবহারসংক্রান্ত নির্দেশনার জন্য Bangladesh e-GP Guidelines (Revised), 2025 অনুসরণ করতে হয়।</p>
+<h3>বিধিমালা কেন গুরুত্বপূর্ণ?</h3>
+<ul>
+<li>সরকারি ক্রয়ের আইনগত কাঠামো নির্ধারণ করে।</li>
+<li>ক্রয় পরিকল্পনা ও কার্যক্রম পরিচালনায় নির্দেশনা দেয়।</li>
+<li>দায়িত্ব ও পদ্ধতিগত শর্ত নির্ধারণ করে।</li>
+</ul>
+</div>
+<div class="term"><b>Remember:</b> Always check the latest applicable laws, amendments, rules and official instructions before conducting procurement.</div>
+</div>
+</details>
+
+<details>
+<summary>03. e-GP Portal Overview | e-GP পোর্টাল পরিচিতি</summary>
+<div class="lesson">
+<div class="en">
+<h3>Official Portal</h3>
+<p>The national e-GP portal is operated by the Bangladesh Public Procurement Authority (BPPA).</p>
+<p>Official website: <a href="https://www.eprocure.gov.bd/" target="_blank">www.eprocure.gov.bd</a></p>
+<h3>Public Information and Functions</h3>
+<ul>
+<li>e-Tender information and notices.</li>
+<li>Annual Procurement Plans.</li>
+<li>Contract award information.</li>
+<li>Procurement-related public records.</li>
+<li>Reports and other procurement information.</li>
+</ul>
+</div>
+<div class="bn">
+<h3>সরকারি পোর্টাল</h3>
+<p>জাতীয় e-GP পোর্টাল বাংলাদেশ পাবলিক প্রকিউরমেন্ট অথরিটি (BPPA) পরিচালনা করে।</p>
+<p>সরকারি ওয়েবসাইট: <a href="https://www.eprocure.gov.bd/" target="_blank">www.eprocure.gov.bd</a></p>
+<h3>পোর্টালে যেসব তথ্য পাওয়া যায়</h3>
+<ul>
+<li>e-Tender সংক্রান্ত তথ্য ও বিজ্ঞপ্তি।</li>
+<li>বার্ষিক ক্রয় পরিকল্পনা (APP)।</li>
+<li>চুক্তি প্রদানের তথ্য।</li>
+<li>সরকারি ক্রয়সংক্রান্ত প্রকাশ্য রেকর্ড।</li>
+<li>রিপোর্ট ও অন্যান্য ক্রয়সংক্রান্ত তথ্য।</li>
+</ul>
+</div>
+<div class="exercise"><b>Practical Task:</b> Open the official portal and locate e-Tenders, APP and e-Contracts.</div>
+</div>
+</details>
+
+<details>
+<summary>04. Procuring Agency and Procuring Entity | PA ও PE</summary>
+<div class="lesson">
+<div class="en">
+<h3>Procuring Agency (PA)</h3>
+<p>A Procuring Agency is a government agency responsible for procurement functions within its assigned scope.</p>
+<h3>Procuring Entity (PE)</h3>
+<p>A Procuring Entity is the designated unit or office responsible for carrying out procurement activities and managing the relevant procurement process.</p>
+<h3>Practical Example</h3>
+<p>A government headquarters may function as a Procuring Agency, while a designated directorate or office may act as a Procuring Entity, subject to its authorization and applicable arrangements.</p>
+</div>
+<div class="bn">
+<h3>Procuring Agency (PA)</h3>
+<p>Procuring Agency হলো সরকারি ক্রয় কার্যক্রমের দায়িত্বপ্রাপ্ত সংস্থা, যা নির্ধারিত পরিধির মধ্যে ক্রয় কার্যক্রম পরিচালনা করে।</p>
+<h3>Procuring Entity (PE)</h3>
+<p>Procuring Entity হলো নির্ধারিত ইউনিট বা অফিস, যা সংশ্লিষ্ট ক্রয় কার্যক্রম বাস্তবায়ন ও ব্যবস্থাপনার দায়িত্ব পালন করে।</p>
+<h3>বাস্তব উদাহরণ</h3>
+<p>কোনো সরকারি সদর দপ্তর Procuring Agency হিসেবে কাজ করতে পারে এবং অনুমোদন ও দায়িত্ব বণ্টন অনুযায়ী অধীনস্থ কোনো অধিদপ্তর বা অফিস Procuring Entity হিসেবে কাজ করতে পারে।</p>
+</div>
+<div class="term"><b>Key Terms:</b> PA = Procuring Agency | PE = Procuring Entity</div>
+</div>
+</details>
+
+<details>
+<summary>05. Tenderer, Applicant and Consultant | দরদাতা ও পরামর্শক</summary>
+<div class="lesson">
+<div class="en">
+<h3>Major Participants</h3>
+<ul>
+<li><b>Tenderer:</b> A person or organization submitting a tender in response to an invitation.</li>
+<li><b>Applicant:</b> A person or organization applying under a relevant procurement process.</li>
+<li><b>Consultant:</b> An individual or firm providing professional consulting services.</li>
+<li><b>Supplier:</b> A person or organization supplying goods.</li>
+<li><b>Contractor:</b> A person or organization undertaking works or relevant contractual obligations.</li>
+</ul>
+</div>
+<div class="bn">
+<h3>প্রধান অংশগ্রহণকারী</h3>
+<ul>
+<li><b>Tenderer:</b> টেন্ডার আহ্বানের বিপরীতে দরপত্র দাখিলকারী ব্যক্তি বা প্রতিষ্ঠান।</li>
+<li><b>Applicant:</b> সংশ্লিষ্ট ক্রয় প্রক্রিয়ায় আবেদনকারী ব্যক্তি বা প্রতিষ্ঠান।</li>
+<li><b>Consultant:</b> পেশাগত পরামর্শসেবা প্রদানকারী ব্যক্তি বা প্রতিষ্ঠান।</li>
+<li><b>Supplier:</b> পণ্য সরবরাহকারী ব্যক্তি বা প্রতিষ্ঠান।</li>
+<li><b>Contractor:</b> কার্যসম্পাদন বা সংশ্লিষ্ট চুক্তিগত দায়িত্ব গ্রহণকারী ব্যক্তি বা প্রতিষ্ঠান।</li>
+</ul>
+</div>
+</div>
+</details>
+
+<details>
+<summary>06. e-GP Registration | e-GP নিবন্ধন</summary>
+<div class="lesson">
+<div class="en">
+<h3>Registration Process</h3>
+<p>Users must register under the appropriate user category to access the relevant e-GP functions.</p>
+<ul>
+<li>Open the official e-GP portal.</li>
+<li>Select the appropriate registration option.</li>
+<li>Provide the required information.</li>
+<li>Upload required supporting documents.</li>
+<li>Accept the terms and conditions.</li>
+<li>Complete verification as required by the system.</li>
+</ul>
+<p>Registration requirements differ according to the user category.</p>
+</div>
+<div class="bn">
+<h3>নিবন্ধন প্রক্রিয়া</h3>
+<p>e-GP-এর নির্দিষ্ট সুবিধা ব্যবহারের জন্য ব্যবহারকারীকে উপযুক্ত User Category-তে নিবন্ধন করতে হয়।</p>
+<ul>
+<li>সরকারি e-GP পোর্টালে প্রবেশ করুন।</li>
+<li>সঠিক Registration Option নির্বাচন করুন।</li>
+<li>প্রয়োজনীয় তথ্য প্রদান করুন।</li>
+<li>প্রয়োজনীয় সহায়ক ডকুমেন্ট আপলোড করুন।</li>
+<li>Terms and Conditions গ্রহণ করুন।</li>
+<li>সিস্টেমের নির্দেশনা অনুযায়ী Verification সম্পন্ন করুন।</li>
+</ul>
+<p>ব্যবহারকারীর ধরন অনুযায়ী নিবন্ধনের শর্ত ও ডকুমেন্ট ভিন্ন হতে পারে।</p>
+</div>
+<div class="exercise">Official Help: <a href="https://training.eprocure.gov.bd/" target="_blank">e-GP Training Portal</a> — Registration Manual and FAQ.</div>
+</div>
+</details>
+
+<details>
+<summary>07. Dashboard and User Profile | ড্যাশবোর্ড ও প্রোফাইল</summary>
+<div class="lesson">
+<div class="en">
+<h3>What is a Dashboard?</h3>
+<p>A dashboard is a user-specific interface that organizes relevant information, functions and links according to the user's role and authority.</p>
+<h3>Basic Dashboard Activities</h3>
+<ul>
+<li>Review notifications and alerts.</li>
+<li>Check assigned procurement activities.</li>
+<li>Review relevant profile information.</li>
+<li>Access authorized system functions.</li>
+</ul>
+</div>
+<div class="bn">
+<h3>Dashboard কী?</h3>
+<p>Dashboard হলো ব্যবহারকারীর দায়িত্ব ও অনুমোদন অনুযায়ী প্রয়োজনীয় তথ্য, কার্যক্রম এবং লিংক সাজানো একটি ব্যক্তিগত Interface।</p>
+<h3>ড্যাশবোর্ডের সাধারণ কাজ</h3>
+<ul>
+<li>Notification ও Alert দেখা।</li>
+<li>বরাদ্দকৃত ক্রয় কার্যক্রম পর্যবেক্ষণ।</li>
+<li>প্রোফাইলের তথ্য যাচাই।</li>
+<li>অনুমোদিত System Function ব্যবহার।</li>
+</ul>
+</div>
+<div class="term">Security Reminder: Never share your password or verification credentials with another person.</div>
+</div>
+</details>
+
+<details>
+<summary>08. Annual Procurement Plan | বার্ষিক ক্রয় পরিকল্পনা</summary>
+<div class="lesson">
+<div class="en">
+<h3>What is APP?</h3>
+<p>Annual Procurement Plan (APP) is the planned schedule of procurement activities for a specified period, prepared according to applicable procurement requirements.</p>
+<h3>Typical Planning Information</h3>
+<ul>
+<li>Procurement package and description.</li>
+<li>Estimated cost and budget information.</li>
+<li>Procurement method.</li>
+<li>Expected processing and completion schedule.</li>
+</ul>
+<p>APP preparation and approval must follow the applicable rules and authorized procedures.</p>
+</div>
+<div class="bn">
+<h3>APP কী?</h3>
+<p>Annual Procurement Plan (APP) হলো নির্দিষ্ট সময়ের জন্য পরিকল্পিত ক্রয় কার্যক্রমের তালিকা, যা প্রযোজ্য ক্রয়সংক্রান্ত শর্ত অনুযায়ী প্রস্তুত করা হয়।</p>
+<h3>পরিকল্পনায় সাধারণত থাকে</h3>
+<ul>
+<li>ক্রয় প্যাকেজ ও বিবরণ।</li>
+<li>প্রাক্কলিত ব্যয় ও বাজেটের তথ্য।</li>
+<li>ক্রয় পদ্ধতি।</li>
+<li>প্রত্যাশিত প্রক্রিয়াকরণ ও সম্পন্ন করার সময়সূচি।</li>
+</ul>
+<p>APP প্রস্তুত ও অনুমোদনের ক্ষেত্রে প্রযোজ্য বিধিমালা ও অনুমোদিত পদ্ধতি অনুসরণ করতে হবে।</p>
+</div>
+<div class="term"><b>Key Term:</b> APP = Annual Procurement Plan (বার্ষিক ক্রয় পরিকল্পনা)।</div>
+</div>
+</details>
+
+<details>
+<summary>09. Overview of the e-Procurement Lifecycle | e-Procurement-এর ধাপ</summary>
+<div class="lesson">
+<div class="en">
+<h3>Major Stages</h3>
+<ol>
+<li>Procurement planning.</li>
+<li>Preparation of procurement documents.</li>
+<li>Publication of invitation.</li>
+<li>Tender submission.</li>
+<li>Tender opening.</li>
+<li>Tender evaluation.</li>
+<li>Approval and contract award.</li>
+<li>Contract management and payment.</li>
+</ol>
+<p>The exact process, sequence and applicable requirements depend on the procurement category, method, current rules and official system instructions.</p>
+</div>
+<div class="bn">
+<h3>প্রধান ধাপসমূহ</h3>
+<ol>
+<li>ক্রয় পরিকল্পনা।</li>
+<li>ক্রয় ডকুমেন্ট প্রস্তুত।</li>
+<li>বিজ্ঞপ্তি প্রকাশ।</li>
+<li>দরপত্র দাখিল।</li>
+<li>দরপত্র উন্মুক্তকরণ।</li>
+<li>দরপত্র মূল্যায়ন।</li>
+<li>অনুমোদন ও চুক্তি প্রদান।</li>
+<li>চুক্তি ব্যবস্থাপনা ও অর্থ পরিশোধ।</li>
+</ol>
+<p>ক্রয়ের ধরন, পদ্ধতি, বর্তমান বিধিমালা এবং সরকারি সিস্টেমের নির্দেশনা অনুযায়ী সুনির্দিষ্ট প্রক্রিয়া ভিন্ন হতে পারে।</p>
+</div>
+</div>
+</details>
+
+<details>
+<summary>10. Practical Exercise and Assessment | ব্যবহারিক অনুশীলন</summary>
+<div class="lesson">
+<div class="en">
+<h3>Practical Exercise</h3>
+<ol>
+<li>Visit the official e-GP portal.</li>
+<li>Find a published tender notice.</li>
+<li>Identify its Procuring Entity.</li>
+<li>Review the procurement description.</li>
+<li>Locate the relevant tender information.</li>
+</ol>
+<h3>Learning Outcome</h3>
+<p>By completing this exercise, learners will understand how public procurement information is presented on the e-GP portal.</p>
+</div>
+<div class="bn">
+<h3>ব্যবহারিক অনুশীলন</h3>
+<ol>
+<li>সরকারি e-GP পোর্টালে প্রবেশ করুন।</li>
+<li>প্রকাশিত একটি Tender Notice খুঁজুন।</li>
+<li>সংশ্লিষ্ট Procuring Entity চিহ্নিত করুন।</li>
+<li>ক্রয়ের বিবরণ পর্যালোচনা করুন।</li>
+<li>প্রাসঙ্গিক দরপত্রের তথ্য খুঁজে বের করুন।</li>
+</ol>
+<h3>শেখার ফলাফল</h3>
+<p>এই অনুশীলন সম্পন্ন করলে e-GP পোর্টালে সরকারি ক্রয়সংক্রান্ত তথ্য কীভাবে প্রকাশিত হয় তা বুঝতে পারবেন।</p>
+</div>
+</div>
+</details>
+
+</div>
+
+<section class="panel" style="margin-top:30px">
+<h2>📝 Final Assessment | চূড়ান্ত পরীক্ষা</h2>
+<p class="en">Select one correct answer for each question.</p>
+<p class="bn">প্রতিটি প্রশ্নের একটি সঠিক উত্তর নির্বাচন করুন।</p>
+
+<form id="quiz">
+
+<div class="quiz-question">
+<b>1. What does e-GP stand for? / e-GP-এর পূর্ণরূপ কী?</b>
+<label><input type="radio" name="q1" value="a"> Electronic Government Procurement</label>
+<label><input type="radio" name="q1" value="b"> Electronic General Payment</label>
+<label><input type="radio" name="q1" value="c"> Electronic Government Payment</label>
+</div>
+
+<div class="quiz-question">
+<b>2. Which authority operates Bangladesh's national e-GP portal? / বাংলাদেশের জাতীয় e-GP পোর্টাল কোন কর্তৃপক্ষ পরিচালনা করে?</b>
+<label><input type="radio" name="q2" value="a"> Bangladesh Bank</label>
+<label><input type="radio" name="q2" value="b"> BPPA</label>
+<label><input type="radio" name="q2" value="c"> NBR</label>
+</div>
+
+<div class="quiz-question">
+<b>3. What is the full form of APP? / APP-এর পূর্ণরূপ কী?</b>
+<label><input type="radio" name="q3" value="a"> Annual Procurement Plan</label>
+<label><input type="radio" name="q3" value="b"> Approved Payment Process</label>
+<label><input type="radio" name="q3" value="c"> Annual Project Payment</label>
+</div>
+
+<div class="quiz-question">
+<b>4. What does PE mean? / PE বলতে কী বোঝায়?</b>
+<label><input type="radio" name="q4" value="a"> Public Enterprise</label>
+<label><input type="radio" name="q4" value="b"> Procurement Evaluation</label>
+<label><input type="radio" name="q4" value="c"> Procuring Entity</label>
+</div>
+
+<div class="quiz-question">
+<b>5. When did PPR 2025 become effective? / PPR 2025 কবে কার্যকর হয়?</b>
+<label><input type="radio" name="q5" value="a"> 1 January 2025</label>
+<label><input type="radio" name="q5" value="b"> 28 September 2025</label>
+<label><input type="radio" name="q5" value="c"> 31 December 2025</label>
+</div>
+
+<button class="btn" type="button" onclick="checkQuiz()">Submit Assessment / পরীক্ষা জমা দিন</button>
+<div class="result" id="result"></div>
+</form>
+</section>
+
+<section class="panel resources">
+<h2>Official References | সরকারি রেফারেন্স</h2>
+<p class="en">Always consult official sources for current requirements.</p>
+<p class="bn">সর্বশেষ শর্ত ও নির্দেশনার জন্য সরকারি উৎস যাচাই করুন।</p>
+<a href="https://www.eprocure.gov.bd/" target="_blank">1. National e-GP Portal</a>
+<a href="https://www.bppa.gov.bd/" target="_blank">2. Bangladesh Public Procurement Authority (BPPA)</a>
+<a href="https://training.eprocure.gov.bd/" target="_blank">3. e-GP Training Portal and User Manuals</a>
+<a href="https://www.bppa.gov.bd/procurement-policy-and-procedure-documents/amendment-egp-guideline.html" target="_blank">4. e-GP Guidelines (Revised), 2025</a>
+<a href="https://www.bppa.gov.bd/media-communication/news-1517.html" target="_blank">5. PPR 2025 - Effective Date Information</a>
+</section>
+
+</main>
+
+<footer>
+<h3>e-GP MASTERCLASS BANGLADESH</h3>
+<p>Learn • Practice • Master</p>
+<p>Independent Educational Platform | 2026</p>
+<a href="index.html" style="color:#43d5bc">← Back to Home</a>
+</footer>
+
+<script>
+function setLang(lang){
+document.body.classList.toggle('bangla',lang==='bn');
+document.getElementById('enBtn').classList.toggle('active',lang==='en');
+document.getElementById('bnBtn').classList.toggle('active',lang==='bn');
+document.documentElement.lang=lang;
+}
+
+const completed=new Set();
+
+document.querySelectorAll('.modules details').forEach((item,index)=>{
+item.addEventListener('toggle',()=>{
+if(item.open && !completed.has(index)){
+completed.add(index);
+const count=completed.size;
+document.getElementById('progressFill').style.width=(count*10)+'%';
+document.getElementById('progressText').textContent=count+' / 10 Lessons opened';
+}
+});
+});
+
+function checkQuiz(){
+const answers={q1:'a',q2:'b',q3:'a',q4:'c',q5:'b'};
+let score=0;
+let answered=0;
+for(const q in answers){
+const selected=document.querySelector('input[name="'+q+'"]:checked');
+if(selected){
+answered++;
+if(selected.value===answers[q])score++;
+}
+}
+const result=document.getElementById('result');
+if(answered<5){
+result.textContent='Please answer all 5 questions. / অনুগ্রহ করে সব ৫টি প্রশ্নের উত্তর দিন।';
+result.style.color='#bd6a18';
+return;
+}
+result.textContent='Your Score: '+score+'/5 | '+(score>=4?'Excellent! Course assessment passed.':'Keep learning and try again.');
+result.style.color=score>=4?'#07866f':'#bd6a18';
+}
+</script>
+
+</body>
+</html>
