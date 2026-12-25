@@ -2,122 +2,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Medical Branch | Bangladesh Coast Guard</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f4f8;
-            color: #17324d;
-        }
-
-        header {
-            background: linear-gradient(120deg, #063b35, #087c69);
-            color: white;
-            padding: 35px 20px;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 30px;
-            margin-bottom: 10px;
-        }
-
-        nav {
-            background: #092d38;
-            padding: 16px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 15px;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 65px 20px;
-        }
-
-        .hero h2 {
-            font-size: 32px;
-            margin-bottom: 15px;
-            color: #087c69;
-        }
-
-        .cards {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 30px;
-            width: 280px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px #0001;
-            text-align: center;
-        }
-
-        footer {
-            background: #092d38;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            margin-top: 50px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>e-GP Masterclass Bangladesh</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fa;color:#17283f}
+header{background:#10253e;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:bold;color:#36d6bd}
+.logo span{color:#fff}
+nav a{color:#fff;text-decoration:none;margin:0 12px;font-size:14px}
+nav a:hover{color:#36d6bd}
+.hero{background:linear-gradient(120deg,#10253e,#075d61);color:white;padding:85px 8%;text-align:center}
+.hero small{color:#f3c969;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:42px;margin:20px 0;line-height:1.2}
+.hero p{font-size:17px;color:#d7e5eb;max-width:650px;margin:auto;line-height:1.8}
+.btn{display:inline-block;margin-top:28px;background:#e7b94f;color:#10253e;padding:14px 28px;border-radius:7px;text-decoration:none;font-weight:bold}
+.section{padding:55px 7%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:29px;color:#10253e;margin-bottom:10px}
+.heading p{color:#66758a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:white;padding:27px;border-radius:12px;border:1px solid #e3e9ef;box-shadow:0 5px 18px #142b4210;transition:.2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #142b4220}
+.icon{font-size:32px;margin-bottom:17px}
+.card h3{font-size:19px;margin-bottom:12px;color:#123b52}
+.card p{font-size:14px;line-height:1.7;color:#64748b}
+.card a{display:inline-block;margin-top:18px;color:#078a7a;text-decoration:none;font-weight:bold}
+.stats{background:#10253e;color:white;padding:35px 7%;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;text-align:center}
+.stats h2{color:#e7b94f;font-size:30px;margin-bottom:8px}
+.stats p{font-size:14px;color:#d1dce7}
+footer{background:#091a2c;color:#b8c5d3;text-align:center;padding:28px;font-size:13px;line-height:2}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{line-height:2.5}.hero h1{font-size:32px}.hero{padding:60px 6%}}
+</style>
 </head>
 <body>
 
 <header>
-    <h1>MEDICAL BRANCH</h1>
-    <p>Bangladesh Coast Guard</p>
-    <p>Care • Compassion • Commitment</p>
+<div class="logo">e-GP <span>MASTERCLASS</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#courses">Learning</a>
+<a href="#guides">Tender Guide</a>
+<a href="#resources">Resources</a>
+</nav>
 </header>
 
-<nav>
-    <a href="#">Home</a>
-    <a href="#">Services</a>
-    <a href="#">Facilities</a>
-    <a href="#">Contact</a>
-</nav>
-
-<section class="hero">
-    <h2>Welcome to Medical Branch</h2>
-    <p>Ready to Serve, Ready to Save.</p>
+<section class="hero" id="home">
+<small>LEARN • PRACTICE • MASTER</small>
+<h1>Master Electronic<br>Government Procurement</h1>
+<p>Your practical learning platform for understanding Bangladesh e-GP procedures, tender preparation, evaluation and contract management.</p>
+<a href="#courses" class="btn">Explore Learning Modules →</a>
 </section>
 
-<section class="cards">
-    <div class="card">
-        <h3>Medical Services</h3>
-        <p>Primary Healthcare and Medical Support.</p>
-    </div>
+<section class="section" id="courses">
+<div class="heading">
+<h2>Explore Learning Modules</h2>
+<p>Build your knowledge step by step.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="icon">📘</div><h3>e-GP Fundamentals</h3><p>Learn the basic concepts, registration, login and navigation of the e-GP system.</p><a href="#guides">Start Learning →</a></div>
+<div class="card"><div class="icon">📋</div><h3>Tender Preparation</h3><p>Understand tender documents, specifications, OCE and procurement planning.</p><a href="#guides">Start Learning →</a></div>
+<div class="card"><div class="icon">⚖️</div><h3>Tender Evaluation</h3><p>Learn responsiveness, evaluation criteria and evaluation report preparation.</p><a href="#guides">Start Learning →</a></div>
+<div class="card"><div class="icon">📑</div><h3>Contract Management</h3><p>Understand NOA, performance security, agreement and contract administration.</p><a href="#guides">Start Learning →</a></div>
+</div>
+</section>
 
-    <div class="card">
-        <h3>Diagnostic Facilities</h3>
-        <p>Medical Examination and X-ray Services.</p>
-    </div>
+<section class="stats">
+<div><h2>01</h2><p>Learning Platform</p></div>
+<div><h2>04</h2><p>Core Modules</p></div>
+<div><h2>100%</h2><p>Practical Focus</p></div>
+</section>
 
-    <div class="card">
-        <h3>Emergency Support</h3>
-        <p>Resuscitation, Stabilization and Evacuation.</p>
-    </div>
+<section class="section" id="guides">
+<div class="heading"><h2>Practical Procurement Guides</h2><p>Explore essential procurement topics.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">📝</div><h3>Annual Procurement Plan</h3><p>Understand procurement planning and package preparation.</p></div>
+<div class="card"><div class="icon">📢</div><h3>Tender Invitation</h3><p>Learn tender publication and invitation procedures.</p></div>
+<div class="card"><div class="icon">🔍</div><h3>Technical Specifications</h3><p>Understand how to prepare clear and measurable specifications.</p></div>
+<div class="card"><div class="icon">🤝</div><h3>Contract Agreement</h3><p>Explore agreement preparation and contract formalities.</p></div>
+</div>
+</section>
+
+<section class="section" id="resources">
+<div class="heading"><h2>Learning Resources</h2><p>Useful materials for procurement learning.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">📂</div><h3>Document Templates</h3><p>Templates for practical procurement documentation.</p></div>
+<div class="card"><div class="icon">📚</div><h3>Rules & Guidelines</h3><p>Reference materials and procurement guidelines.</p></div>
+</div>
 </section>
 
 <footer>
-    <p>© 2026 Bangladesh Coast Guard | Medical Branch</p>
+<h3>e-GP MASTERCLASS BANGLADESH</h3>
+<p>Learn • Practice • Master</p>
+<p>Independent Educational Platform | 2026</p>
 </footer>
 
 </body>
