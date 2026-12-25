@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tender Publishing | e-GP Masterclass</title>
+<style>
+:root{--navy:#101d35;--teal:#12b8a6;--gold:#f3bd54;--bg:#f3f6fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#26364c;line-height:1.75}
+header{background:var(--navy);padding:16px 7%;color:white;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:20px;font-weight:bold}
+.logo span{color:var(--gold)}
+a{color:inherit}
+header a{text-decoration:none}
+.lang button{padding:7px 13px;border:1px solid var(--teal);background:transparent;color:white;border-radius:20px;cursor:pointer}
+.lang button.active{background:var(--teal);color:var(--navy)}
+.hero{background:linear-gradient(120deg,var(--navy),#24516b);color:white;padding:55px 8%}
+.hero small{color:var(--gold);font-weight:bold}
+.hero h1{font-size:clamp(29px,4vw,43px);margin:12px 0}
+.hero p{max-width:760px;color:#dce7f3}
+.container{max-width:1150px;margin:35px auto;padding:0 20px;display:grid;grid-template-columns:270px 1fr;gap:25px;align-items:start}
+.sidebar,.content{background:white;border-radius:13px;box-shadow:0 4px 18px #101d3510}
+.sidebar{padding:22px;position:sticky;top:15px}
+.sidebar h3{color:var(--navy);margin-bottom:12px}
+.sidebar a{display:block;text-decoration:none;color:#42536a;padding:8px 10px;border-radius:6px;font-size:14px}
+.sidebar a:hover{background:#e9f8f6;color:#078e83}
+.content{padding:30px}
+.content h2{color:var(--navy);margin-bottom:12px}
+.content h3{color:#087f79;margin:18px 0 8px}
+.content p{margin:8px 0}
+.lesson{border-bottom:1px solid #e9edf2;padding-bottom:24px;margin-bottom:24px;scroll-margin-top:20px}
+.lesson:last-child{border:0}
+ul{padding-left:23px;margin:10px 0}
+li{margin:5px 0}
+.note,.warning{padding:14px 17px;margin:15px 0;border-radius:5px}
+.note{background:#e9f8f6;border-left:4px solid var(--teal)}
+.warning{background:#fff7e8;border-left:4px solid var(--gold)}
+.complete-btn{background:var(--teal);color:#092d35;border:0;padding:9px 15px;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:12px}
+.progress-wrap{background:#e8edf3;height:9px;border-radius:20px;margin:12px 0;overflow:hidden}
+#progress{background:var(--teal);height:100%;width:0%;transition:.3s}
+.quiz{background:#f4f8fc;border-radius:10px;padding:22px;margin-top:20px}
+.quiz button.answer{display:block;width:100%;text-align:left;padding:11px;margin:8px 0;background:white;border:1px solid #dce4ed;border-radius:7px;cursor:pointer;color:#26364c}
+#result{font-weight:bold;margin-top:12px}
+.term{display:inline-block;background:#eef2f8;padding:4px 9px;border-radius:5px;margin:4px;font-size:13px}
+footer{background:#0a1426;color:#bdc8d7;text-align:center;padding:25px;font-size:13px}
+footer strong{color:var(--gold)}
+@media(max-width:800px){.container{grid-template-columns:1fr}.sidebar{position:static}.content{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><a href="index.html">e-GP <span>MASTERCLASS</span></a></div>
+<div class="lang">
+<button id="enBtn" class="active" onclick="setLanguage('en')">EN</button>
+<button id="bnBtn" onclick="setLanguage('bn')">বাংলা</button>
+</div>
+</header>
+
+<section class="hero">
+<small data-en="COURSE 03 | E-GP TRAINING" data-bn="কোর্স ০৩ | ই-জিপি প্রশিক্ষণ">COURSE 03 | E-GP TRAINING</small>
+<h1 data-en="Tender Publishing" data-bn="টেন্ডার প্রকাশ">Tender Publishing</h1>
+<p data-en="Learn the essential steps involved in publishing a tender through the electronic Government Procurement system, from data entry to final publication."
+data-bn="ইলেকট্রনিক গভর্নমেন্ট প্রকিউরমেন্ট সিস্টেমে তথ্য এন্ট্রি থেকে চূড়ান্ত প্রকাশ পর্যন্ত টেন্ডার পাবলিশ করার প্রয়োজনীয় ধাপগুলো শিখুন।">
+Learn the essential steps involved in publishing a tender through the electronic Government Procurement system, from data entry to final publication.
+</p>
+</section>
+
+<div class="container">
+<aside class="sidebar">
+<h3 data-en="Course Contents" data-bn="কোর্সের বিষয়বস্তু">Course Contents</h3>
+<div class="progress-wrap"><div id="progress"></div></div>
+<p id="progressText" style="font-size:12px;color:#65748b;margin-bottom:12px">0 of 7 lessons completed</p>
+<a href="#l1">01. Procurement Approval</a>
+<a href="#l2">02. e-GP Tender Creation</a>
+<a href="#l3">03. Tender Information</a>
+<a href="#l4">04. Schedule & Deadlines</a>
+<a href="#l5">05. Tender Security</a>
+<a href="#l6">06. Review & Publication</a>
+<a href="#l7">07. Post-Publication Tasks</a>
+<a href="#quiz">Practice Quiz</a>
+<a href="index.html" style="margin-top:15px;color:#078e83;font-weight:bold">← Back to Home</a>
+</aside>
+
+<main class="content">
+
+<section class="lesson" id="l1">
+<h2 data-en="Lesson 01: Procurement Approval" data-bn="পাঠ ০১: ক্রয় অনুমোদন">Lesson 01: Procurement Approval</h2>
+<p data-en="Before initiating a tender, the Procuring Entity should ensure that the procurement requirement, budget and necessary approvals are in place."
+data-bn="টেন্ডার শুরু করার আগে Procuring Entity-কে ক্রয় চাহিদা, বাজেট এবং প্রয়োজনীয় অনুমোদন নিশ্চিত করতে হবে।">
+Before initiating a tender, the Procuring Entity should ensure that the procurement requirement, budget and necessary approvals are in place.
+</p>
+<h3 data-en="Pre-Publishing Checks" data-bn="প্রকাশের পূর্ববর্তী যাচাই">Pre-Publishing Checks</h3>
+<ul>
+<li data-en="Approved procurement requirement." data-bn="অনুমোদিত ক্রয় চাহিদা।">Approved procurement requirement.</li>
+<li data-en="Availability of budget and funding." data-bn="বাজেট ও অর্থের সংস্থান।">Availability of budget and funding.</li>
+<li data-en="Approved procurement method and plan." data-bn="অনুমোদিত ক্রয় পদ্ধতি ও পরিকল্পনা।">Approved procurement method and plan.</li>
+<li data-en="Prepared tender documents and cost estimate, as applicable." data-bn="প্রযোজ্য ক্ষেত্রে প্রস্তুতকৃত টেন্ডার ডকুমেন্ট ও ব্যয় প্রাক্কলন।">Prepared tender documents and cost estimate, as applicable.</li>
+</ul>
+<div class="note">Ensure that all required approvals are obtained before proceeding.</div>
+<button class="complete-btn" onclick="completeLesson(1)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l2">
+<h2 data-en="Lesson 02: e-GP Tender Creation" data-bn="পাঠ ০২: e-GP-তে টেন্ডার তৈরি">Lesson 02: e-GP Tender Creation</h2>
+<p data-en="Tender creation generally involves accessing the authorized Procuring Entity account and initiating a new procurement process using the relevant e-GP workflow."
+data-bn="টেন্ডার তৈরি করতে সাধারণত অনুমোদিত Procuring Entity অ্যাকাউন্টে প্রবেশ করে e-GP-এর নির্ধারিত প্রক্রিয়ায় নতুন ক্রয় কার্যক্রম শুরু করতে হয়।">
+Tender creation generally involves accessing the authorized Procuring Entity account and initiating a new procurement process using the relevant e-GP workflow.
+</p>
+<h3 data-en="General Workflow" data-bn="সাধারণ কার্যপ্রবাহ">General Workflow</h3>
+<ul>
+<li data-en="Sign in using authorized credentials." data-bn="অনুমোদিত তথ্য ব্যবহার করে লগইন করুন।">Sign in using authorized credentials.</li>
+<li data-en="Select the relevant PE and procurement menu." data-bn="সংশ্লিষ্ট PE ও Procurement মেনু নির্বাচন করুন।">Select the relevant PE and procurement menu.</li>
+<li data-en="Start the applicable tender creation workflow." data-bn="প্রযোজ্য Tender Creation প্রক্রিয়া শুরু করুন।">Start the applicable tender creation workflow.</li>
+<li data-en="Enter procurement details carefully." data-bn="সতর্কতার সঙ্গে ক্রয়ের তথ্য এন্ট্রি করুন।">Enter procurement details carefully.</li>
+</ul>
+<div class="warning">Menu names and workflow steps may vary with the current e-GP system version and user permissions.</div>
+<button class="complete-btn" onclick="completeLesson(2)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l3">
+<h2 data-en="Lesson 03: Tender Information" data-bn="পাঠ ০৩: টেন্ডারের তথ্য">Lesson 03: Tender Information</h2>
+<p data-en="The tender information should accurately describe the procurement and remain consistent with the approved documents."
+data-bn="টেন্ডারের তথ্য ক্রয়ের প্রকৃত বিবরণ সঠিকভাবে তুলে ধরবে এবং অনুমোদিত ডকুমেন্টের সঙ্গে সামঞ্জস্যপূর্ণ থাকবে।">
+The tender information should accurately describe the procurement and remain consistent with the approved documents.
+</p>
+<h3 data-en="Common Information Fields" data-bn="সাধারণ তথ্য">Common Information Fields</h3>
+<ul>
+<li>Tender title and reference.</li>
+<li>Procuring Entity information.</li>
+<li>Procurement nature and category.</li>
+<li>Package and lot details, where applicable.</li>
+<li>Estimated value and funding information, as required by the system.</li>
+<li>Delivery location and contract duration.</li>
+</ul>
+<div class="note">Use a clear and distinguishable tender title. Avoid misleading or unnecessarily repetitive descriptions.</div>
+<button class="complete-btn" onclick="completeLesson(3)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l4">
+<h2 data-en="Lesson 04: Schedule & Deadlines" data-bn="পাঠ ০৪: সময়সূচি ও সময়সীমা">Lesson 04: Schedule & Deadlines</h2>
+<p data-en="Tender schedules determine when the tender is published, when tenderers can submit offers and when the submission process closes."
+data-bn="টেন্ডার সময়সূচি নির্ধারণ করে কখন টেন্ডার প্রকাশ হবে, দরদাতারা কখন প্রস্তাব জমা দিতে পারবেন এবং কখন জমাদান বন্ধ হবে।">
+Tender schedules determine when the tender is published, when tenderers can submit offers and when the submission process closes.
+</p>
+<h3 data-en="Important Schedule Items" data-bn="গুরুত্বপূর্ণ সময়সূচি">Important Schedule Items</h3>
+<ul>
+<li>Publication date and time.</li>
+<li>Pre-tender meeting date, if applicable.</li>
+<li>Last date for clarification requests.</li>
+<li>Deadline for tender submission.</li>
+<li>Tender opening date and time.</li>
+<li>Tender validity period.</li>
+</ul>
+<div class="warning">Set all dates and periods in accordance with the applicable procurement rules and standard documents. Check the system's date and time settings carefully.</div>
+<button class="complete-btn" onclick="completeLesson(4)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l5">
+<h2 data-en="Lesson 05: Tender Security" data-bn="পাঠ ০৫: টেন্ডার সিকিউরিটি">Lesson 05: Tender Security</h2>
+<p data-en="Tender security is a financial instrument required under the applicable tender conditions to protect the Procuring Entity against specified tenderer defaults."
+data-bn="টেন্ডার সিকিউরিটি হলো প্রযোজ্য টেন্ডার শর্ত অনুযায়ী নির্দিষ্ট দরদাতার ব্যর্থতার বিরুদ্ধে Procuring Entity-কে সুরক্ষা দেওয়ার আর্থিক নিশ্চয়তা।">
+Tender security is a financial instrument required under the applicable tender conditions to protect the Procuring Entity against specified tenderer defaults.
+</p>
+<h3 data-en="Verify the Requirements" data-bn="যাচাইয়ের বিষয়সমূহ">Verify the Requirements</h3>
+<ul>
+<li>Required amount and currency.</li>
+<li>Beneficiary name and details.</li>
+<li>Acceptable security instrument.</li>
+<li>Validity period and related conditions.</li>
+<li>Submission and verification requirements.</li>
+</ul>
+<div class="note">The amount, form and validity of tender security must follow the applicable rules and tender document. Do not use a generic amount or period without checking the specific procurement.</div>
+<button class="complete-btn" onclick="completeLesson(5)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l6">
+<h2 data-en="Lesson 06: Review & Publication" data-bn="পাঠ ০৬: যাচাই ও প্রকাশ">Lesson 06: Review & Publication</h2>
+<p data-en="Before final publication, review the information entered into the system against the approved tender documents."
+data-bn="চূড়ান্ত প্রকাশের আগে সিস্টেমে এন্ট্রি করা তথ্য অনুমোদিত টেন্ডার ডকুমেন্টের সঙ্গে মিলিয়ে যাচাই করুন।">
+Before final publication, review the information entered into the system against the approved tender documents.
+</p>
+<h3 data-en="Final Review Checklist" data-bn="চূড়ান্ত যাচাই তালিকা">Final Review Checklist</h3>
+<ul>
+<li>Correct tender title and PE details.</li>
+<li>Correct package and lot information.</li>
+<li>Consistent specifications and quantities.</li>
+<li>Correct qualification and evaluation criteria.</li>
+<li>Correct dates, deadlines and validity periods.</li>
+<li>Correct security and submission requirements.</li>
+<li>Required approvals and authorization.</li>
+</ul>
+<div class="warning">Publication should only be completed by an authorized user after the required checks and approvals.</div>
+<button class="complete-btn" onclick="completeLesson(6)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l7">
+<h2 data-en="Lesson 07: Post-Publication Tasks" data-bn="পাঠ ০৭: প্রকাশ-পরবর্তী কার্যক্রম">Lesson 07: Post-Publication Tasks</h2>
+<p data-en="After publication, the Procuring Entity should monitor the procurement process and respond to required activities through the authorized e-GP workflow."
+data-bn="প্রকাশের পর Procuring Entity-কে ক্রয় কার্যক্রম পর্যবেক্ষণ করতে হবে এবং অনুমোদিত e-GP প্রক্রিয়ায় প্রয়োজনীয় কার্যক্রম সম্পন্ন করতে হবে।">
+After publication, the Procuring Entity should monitor the procurement process and respond to required activities through the authorized e-GP workflow.
+</p>
+<ul>
+<li>Monitor tender notices and system notifications.</li>
+<li>Handle clarification requests through the prescribed process.</li>
+<li>Manage amendments or addenda where permitted and necessary.</li>
+<li>Maintain procurement records.</li>
+<li>Ensure equal treatment and confidentiality.</li>
+<li>Prepare for tender opening and subsequent evaluation.</li>
+</ul>
+<div class="note">All communication and changes should follow the applicable rules and be properly documented in the system.</div>
+<button class="complete-btn" onclick="completeLesson(7)">Mark Lesson Complete ✓</button>
+</section>
+
+<section id="quiz" class="quiz">
+<h2 data-en="Practice Quiz" data-bn="অনুশীলনী পরীক্ষা">Practice Quiz</h2>
+<p data-en="Test your understanding." data-bn="তোমার জ্ঞান যাচাই করো।">Test your understanding.</p>
+<div id="questionBox"></div>
+<div id="result"></div>
+<button class="complete-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+</section>
+
+<section style="margin-top:30px">
+<h2 data-en="Important Procurement Terms" data-bn="গুরুত্বপূর্ণ Procurement Terms">Important Procurement Terms</h2>
+<div>
+<span class="term">PE – Procuring Entity</span>
+<span class="term">e-GP – Electronic Government Procurement</span>
+<span class="term">OCE – Official Cost Estimate</span>
+<span class="term">ITT – Instructions to Tenderers</span>
+<span class="term">TDS – Tender Data Sheet</span>
+<span class="term">TEC – Tender Evaluation Committee</span>
+<span class="term">NOA – Notification of Award</span>
+<span class="term">PS – Performance Security</span>
+</div>
+</section>
+
+<section style="margin-top:25px">
+<h2 data-en="Official Learning Resources" data-bn="অফিসিয়াল শেখার উৎস">Official Learning Resources</h2>
+<ul>
+<li><a href="https://www.eprocure.gov.bd/" target="_blank" rel="noopener">Bangladesh e-GP Portal</a></li>
+<li><a href="https://www.bppa.gov.bd/" target="_blank" rel="noopener">Bangladesh Public Procurement Authority (BPPA)</a></li>
+</ul>
+</section>
+
+</main>
+</div>
+
+<footer>
+<strong>e-GP MASTERCLASS BANGLADESH</strong>
+<p>Independent Educational Initiative | © 2026</p>
+<p>Not an official government website.</p>
+</footer>
+
+<script>
+function setLanguage(language){
+document.documentElement.lang=language;
+document.querySelectorAll("[data-en]").forEach(function(el){
+el.textContent=el.getAttribute("data-"+language);
+});
+document.getElementById("enBtn").classList.toggle("active",language==="en");
+document.getElementById("bnBtn").classList.toggle("active",language==="bn");
+}
+
+let completed=new Set();
+function completeLesson(n){
+completed.add(n);
+let percent=Math.round(completed.size/7*100);
+document.getElementById("progress").style.width=percent+"%";
+document.getElementById("progressText").textContent=completed.size+" of 7 lessons completed ("+percent+"%)";
+}
+
+const questions=[
+{q:"What should be checked before publishing a tender?",bn:"টেন্ডার প্রকাশের আগে কী যাচাই করা উচিত?",o:["Only the title","Only the supplier","All relevant tender information"],ob:["শুধু শিরোনাম","শুধু সরবরাহকারী","সংশ্লিষ্ট সব টেন্ডার তথ্য"],a:2,e:"All relevant information should be reviewed."},
+{q:"What does PE stand for?",bn:"PE-এর পূর্ণরূপ কী?",o:["Procuring Entity","Public Evaluation","Procurement Estimate"],ob:["প্রকিউরিং এনটিটি","পাবলিক ইভ্যালুয়েশন","প্রকিউরমেন্ট এস্টিমেট"],a:0,e:"PE means Procuring Entity."},
+{q:"Why is a tender schedule important?",bn:"টেন্ডার সময়সূচি কেন গুরুত্বপূর্ণ?",o:["For decoration","To establish key deadlines","To select a brand"],ob:["সাজসজ্জার জন্য","গুরুত্বপূর্ণ সময়সীমা নির্ধারণের জন্য","ব্র্যান্ড নির্বাচনের জন্য"],a:1,e:"The schedule establishes important procurement deadlines."},
+{q:"Who should publish an authorized tender?",bn:"অনুমোদিত টেন্ডার কে প্রকাশ করবেন?",o:["Any visitor","An authorized user","Any supplier"],ob:["যেকোনো ভিজিটর","অনুমোদিত ব্যবহারকারী","যেকোনো সরবরাহকারী"],a:1,e:"Publication should be performed by an authorized user."},
+{q:"What should happen after publication?",bn:"টেন্ডার প্রকাশের পরে কী করা উচিত?",o:["Monitor the process","Delete the records","Ignore notifications"],ob:["প্রক্রিয়া পর্যবেক্ষণ করা","রেকর্ড মুছে ফেলা","নোটিফিকেশন উপেক্ষা করা"],a:0,e:"The Procuring Entity should monitor the procurement process."}
+];
+let current=0,score=0,answered=false;
+function renderQuestion(){
+answered=false;
+let q=questions[current],bn=document.documentElement.lang==="bn";
+let box=document.getElementById("questionBox");
+box.innerHTML="<h3>Question "+(current+1)+" / "+questions.length+"</h3><p>"+(bn?q.bn:q.q)+"</p>";
+(q.o).forEach(function(option,i){
+let b=document.createElement("button");
+b.className="answer";
+b.textContent=bn?q.ob[i]:option;
+b.onclick=function(){checkAnswer(i)};
+box.appendChild(b);
+});
+document.getElementById("result").textContent="";
+document.getElementById("nextBtn").style.display="none";
+}
+function checkAnswer(i){
+if(answered)return;
+answered=true;
+let q=questions[current],bn=document.documentElement.lang==="bn";
+if(i===q.a)score++;
+document.getElementById("result").textContent=i===q.a?(bn?"সঠিক উত্তর! ":"Correct! ")+q.e:(bn?"সঠিক উত্তর: "+q.ob[q.a]:"Correct answer: "+q.o[q.a]);
+document.getElementById("nextBtn").style.display="block";
+document.getElementById("nextBtn").textContent=current===questions.length-1?(bn?"ফলাফল দেখুন":"Show Result"):(bn?"পরবর্তী প্রশ্ন →":"Next Question →");
+}
+function nextQuestion(){
+if(current<questions.length-1){current++;renderQuestion();}
+else{
+let bn=document.documentElement.lang==="bn";
+document.getElementById("questionBox").innerHTML="";
+document.getElementById("result").textContent=bn?"তোমার স্কোর: "+score+" / "+questions.length:"Your Score: "+score+" / "+questions.length;
+document.getElementById("nextBtn").style.display="none";
+let b=document.createElement("button");
+b.className="complete-btn";
+b.textContent=bn?"আবার পরীক্ষা দাও":"Try Again";
+b.onclick=function(){current=0;score=0;renderQuestion();};
+document.getElementById("questionBox").appendChild(b);
+}
+}
+renderQuestion();
+</script>
+</body>
+</html>
