@@ -4,99 +4,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="e-GP Masterclass Bangladesh - Learn government procurement in Bangla and English.">
 <title>e-GP Masterclass Bangladesh</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f6fa;color:#17283f}
-header{background:#10253e;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:23px;font-weight:bold;color:#36d6bd}
-.logo span{color:#fff}
-nav a{color:#fff;text-decoration:none;margin:0 12px;font-size:14px}
-nav a:hover{color:#36d6bd}
-.hero{background:linear-gradient(120deg,#10253e,#075d61);color:white;padding:85px 8%;text-align:center}
-.hero small{color:#f3c969;letter-spacing:3px;font-weight:bold}
-.hero h1{font-size:42px;margin:20px 0;line-height:1.2}
-.hero p{font-size:17px;color:#d7e5eb;max-width:650px;margin:auto;line-height:1.8}
-.btn{display:inline-block;margin-top:28px;background:#e7b94f;color:#10253e;padding:14px 28px;border-radius:7px;text-decoration:none;font-weight:bold}
-.section{padding:55px 7%}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,'Noto Sans Bengali',sans-serif;background:#f4f7fb;color:#172b45}
+header{background:#10243c;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;color:#38d6bd}
+.logo span{color:white}
+nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav a{color:#e5edf5;text-decoration:none;font-size:14px}
+nav a:hover{color:#38d6bd}
+.lang{border:1px solid #38d6bd;background:transparent;color:white;border-radius:7px;padding:10px 15px;cursor:pointer;font-weight:bold}
+.lang.active{background:#38d6bd;color:#10243c}
+.hero{background:linear-gradient(120deg,#10243c,#075c60);padding:90px 7%;text-align:center;color:white}
+.hero .tag{color:#f0c765;font-weight:bold;letter-spacing:3px;font-size:12px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:22px auto;max-width:800px}
+.hero p{color:#d9e8ed;line-height:1.9;max-width:700px;margin:auto}
+.btn{display:inline-block;background:#efc35d;color:#12243b;padding:14px 24px;margin-top:28px;border-radius:7px;text-decoration:none;font-weight:bold}
+.btn:hover{background:#ffd77c}
+.section{padding:65px 7%}
 .heading{text-align:center;margin-bottom:35px}
-.heading h2{font-size:29px;color:#10253e;margin-bottom:10px}
-.heading p{color:#66758a}
+.heading h2{font-size:30px;color:#10243c;margin-bottom:12px}
+.heading p{color:#64748b;line-height:1.7}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.card{background:white;padding:27px;border-radius:12px;border:1px solid #e3e9ef;box-shadow:0 5px 18px #142b4210;transition:.2s}
-.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #142b4220}
-.icon{font-size:32px;margin-bottom:17px}
-.card h3{font-size:19px;margin-bottom:12px;color:#123b52}
-.card p{font-size:14px;line-height:1.7;color:#64748b}
-.card a{display:inline-block;margin-top:18px;color:#078a7a;text-decoration:none;font-weight:bold}
-.stats{background:#10253e;color:white;padding:35px 7%;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;text-align:center}
-.stats h2{color:#e7b94f;font-size:30px;margin-bottom:8px}
-.stats p{font-size:14px;color:#d1dce7}
-footer{background:#091a2c;color:#b8c5d3;text-align:center;padding:28px;font-size:13px;line-height:2}
-@media(max-width:600px){header{justify-content:center;text-align:center}nav{line-height:2.5}.hero h1{font-size:32px}.hero{padding:60px 6%}}
+.card{background:white;padding:28px;border-radius:13px;border:1px solid #e4eaf1;box-shadow:0 5px 20px #152b4210;transition:.2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 25px #152b421c}
+.card .icon{font-size:34px;margin-bottom:18px}
+.card h3{font-size:19px;color:#123b52;margin-bottom:12px}
+.card p{font-size:14px;color:#64748b;line-height:1.8}
+.card a{display:inline-block;color:#078c7b;text-decoration:none;font-weight:bold;margin-top:18px}
+.stats{background:#10243c;padding:38px 7%;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;text-align:center;color:white}
+.stats h2{font-size:30px;color:#efc35d;margin-bottom:8px}
+.stats p{font-size:13px;color:#cfdae5}
+.notice{background:#e6f5f2;border-left:4px solid #07947f;padding:20px;border-radius:7px;margin-top:25px;line-height:1.8}
+footer{background:#091a2c;color:#bac8d6;text-align:center;padding:35px 15px;line-height:2}
+footer h3{color:#38d6bd}
+@media(max-width:650px){
+header{justify-content:center;text-align:center}
+nav{justify-content:center;gap:14px}
+.hero{padding:65px 6%}
+.section{padding:48px 5%}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="logo">e-GP <span>MASTERCLASS</span></div>
+
 <nav>
-<a href="#home">Home</a>
-<a href="#courses">Learning</a>
-<a href="#guides">Tender Guide</a>
-<a href="#resources">Resources</a>
+<a href="#home" data-en="Home" data-bn="হোম">Home</a>
+<a href="#courses" data-en="Courses" data-bn="কোর্স">Courses</a>
+<a href="#guides" data-en="Tender Guide" data-bn="টেন্ডার গাইড">Tender Guide</a>
+<a href="#resources" data-en="Resources" data-bn="রিসোর্স">Resources</a>
 </nav>
+
+<div>
+<button class="lang active" id="enBtn" onclick="setLang('en')">EN</button>
+<button class="lang" id="bnBtn" onclick="setLang('bn')">বাংলা</button>
+</div>
 </header>
 
 <section class="hero" id="home">
-<small>LEARN • PRACTICE • MASTER</small>
-<h1>Master Electronic<br>Government Procurement</h1>
-<p>Your practical learning platform for understanding Bangladesh e-GP procedures, tender preparation, evaluation and contract management.</p>
-<a href="#courses" class="btn">Explore Learning Modules →</a>
+<div class="tag" data-en="LEARN • PRACTICE • MASTER" data-bn="শিখুন • অনুশীলন করুন • দক্ষ হোন">LEARN • PRACTICE • MASTER</div>
+
+<h1 data-en="Master Electronic Government Procurement" data-bn="ইলেকট্রনিক সরকারি ক্রয়ে দক্ষতা অর্জন করুন">Master Electronic Government Procurement</h1>
+
+<p data-en="Your practical learning platform for understanding Bangladesh e-GP procedures, tender preparation, evaluation and contract management." data-bn="বাংলাদেশের e-GP পদ্ধতি, টেন্ডার প্রস্তুতি, মূল্যায়ন এবং চুক্তি ব্যবস্থাপনা শেখার একটি ব্যবহারিক শিক্ষামূলক প্ল্যাটফর্ম।">
+Your practical learning platform for understanding Bangladesh e-GP procedures, tender preparation, evaluation and contract management.
+</p>
+
+<a href="#courses" class="btn" data-en="Explore Learning Modules →" data-bn="শিক্ষা মডিউল দেখুন →">Explore Learning Modules →</a>
 </section>
 
 <section class="section" id="courses">
 <div class="heading">
-<h2>Explore Learning Modules</h2>
-<p>Build your knowledge step by step.</p>
+<h2 data-en="Learning Modules" data-bn="শিক্ষা মডিউলসমূহ">Learning Modules</h2>
+<p data-en="Start from the basics and progress towards advanced procurement knowledge." data-bn="প্রাথমিক ধারণা থেকে শুরু করে উন্নত পর্যায়ের ক্রয়সংক্রান্ত জ্ঞান অর্জন করুন।">Start from the basics and progress towards advanced procurement knowledge.</p>
 </div>
+
 <div class="grid">
-<div class="card"><div class="icon">📘</div><h3>e-GP Fundamentals</h3><p>Learn the basic concepts, registration, login and navigation of the e-GP system.</p><a href="#guides">Start Learning →</a></div>
-<div class="card"><div class="icon">📋</div><h3>Tender Preparation</h3><p>Understand tender documents, specifications, OCE and procurement planning.</p><a href="#guides">Start Learning →</a></div>
-<div class="card"><div class="icon">⚖️</div><h3>Tender Evaluation</h3><p>Learn responsiveness, evaluation criteria and evaluation report preparation.</p><a href="#guides">Start Learning →</a></div>
-<div class="card"><div class="icon">📑</div><h3>Contract Management</h3><p>Understand NOA, performance security, agreement and contract administration.</p><a href="#guides">Start Learning →</a></div>
+
+<div class="card">
+<div class="icon">📘</div>
+<h3 data-en="e-GP Fundamentals" data-bn="e-GP এর মৌলিক ধারণা">e-GP Fundamentals</h3>
+<p data-en="Learn registration, login, dashboard navigation and basic e-GP concepts." data-bn="রেজিস্ট্রেশন, লগইন, ড্যাশবোর্ড ব্যবহার এবং e-GP এর মৌলিক বিষয়গুলো শিখুন।">Learn registration, login, dashboard navigation and basic e-GP concepts.</p>
+<a href="#guides" data-en="Start Learning →" data-bn="শেখা শুরু করুন →">Start Learning →</a>
+</div>
+
+<div class="card">
+<div class="icon">📋</div>
+<h3 data-en="Tender Preparation" data-bn="টেন্ডার প্রস্তুতি">Tender Preparation</h3>
+<p data-en="Understand APP, OCE, specifications and tender document preparation." data-bn="APP, OCE, কারিগরি স্পেসিফিকেশন এবং টেন্ডার ডকুমেন্ট প্রস্তুতি বুঝুন।">Understand APP, OCE, specifications and tender document preparation.</p>
+<a href="#guides" data-en="Start Learning →" data-bn="শেখা শুরু করুন →">Start Learning →</a>
+</div>
+
+<div class="card">
+<div class="icon">⚖️</div>
+<h3 data-en="Tender Evaluation" data-bn="টেন্ডার মূল্যায়ন">Tender Evaluation</h3>
+<p data-en="Learn responsiveness, evaluation criteria and evaluation report preparation." data-bn="রেসপনসিভনেস, মূল্যায়নের মানদণ্ড এবং মূল্যায়ন প্রতিবেদন প্রস্তুতি শিখুন।">Learn responsiveness, evaluation criteria and evaluation report preparation.</p>
+<a href="#guides" data-en="Start Learning →" data-bn="শেখা শুরু করুন →">Start Learning →</a>
+</div>
+
+<div class="card">
+<div class="icon">🤝</div>
+<h3 data-en="Contract Management" data-bn="চুক্তি ব্যবস্থাপনা">Contract Management</h3>
+<p data-en="Understand NOA, performance security, agreement and contract administration." data-bn="NOA, পারফরম্যান্স সিকিউরিটি, চুক্তি এবং চুক্তি পরিচালনা সম্পর্কে জানুন।">Understand NOA, performance security, agreement and contract administration.</p>
+<a href="#guides" data-en="Start Learning →" data-bn="শেখা শুরু করুন →">Start Learning →</a>
+</div>
+
 </div>
 </section>
 
-<section class="stats">
-<div><h2>01</h2><p>Learning Platform</p></div>
-<div><h2>04</h2><p>Core Modules</p></div>
-<div><h2>100%</h2><p>Practical Focus</p></div>
-</section>
+<div class="stats">
+<div><h2>02</h2><p data-en="Languages" data-bn="ভাষা">Languages</p></div>
+<div><h2>04</h2><p data-en="Learning Modules" data-bn="শিক্ষা মডিউল">Learning Modules</p></div>
+<div><h2>24/7</h2><p data-en="Online Access" data-bn="অনলাইন সুবিধা">Online Access</p></div>
+</div>
 
 <section class="section" id="guides">
-<div class="heading"><h2>Practical Procurement Guides</h2><p>Explore essential procurement topics.</p></div>
+<div class="heading">
+<h2 data-en="Practical Tender Guides" data-bn="ব্যবহারিক টেন্ডার গাইড">Practical Tender Guides</h2>
+<p data-en="Explore important procurement activities and documentation." data-bn="গুরুত্বপূর্ণ ক্রয় কার্যক্রম এবং ডকুমেন্টেশন সম্পর্কে জানুন।">Explore important procurement activities and documentation.</p>
+</div>
+
 <div class="grid">
-<div class="card"><div class="icon">📝</div><h3>Annual Procurement Plan</h3><p>Understand procurement planning and package preparation.</p></div>
-<div class="card"><div class="icon">📢</div><h3>Tender Invitation</h3><p>Learn tender publication and invitation procedures.</p></div>
-<div class="card"><div class="icon">🔍</div><h3>Technical Specifications</h3><p>Understand how to prepare clear and measurable specifications.</p></div>
-<div class="card"><div class="icon">🤝</div><h3>Contract Agreement</h3><p>Explore agreement preparation and contract formalities.</p></div>
+<div class="card">
+<div class="icon">📝</div>
+<h3 data-en="Procurement Planning" data-bn="ক্রয় পরিকল্পনা">Procurement Planning</h3>
+<p data-en="Learn procurement planning and package preparation." data-bn="ক্রয় পরিকল্পনা ও প্যাকেজ প্রস্তুতি শিখুন।">Learn procurement planning and package preparation.</p>
+</div>
+
+<div class="card">
+<div class="icon">📢</div>
+<h3 data-en="Tender Invitation" data-bn="টেন্ডার আহ্বান">Tender Invitation</h3>
+<p data-en="Understand tender publication and invitation procedures." data-bn="টেন্ডার প্রকাশ ও আহ্বান প্রক্রিয়া বুঝুন।">Understand tender publication and invitation procedures.</p>
+</div>
+
+<div class="card">
+<div class="icon">🔍</div>
+<h3 data-en="Technical Specifications" data-bn="কারিগরি স্পেসিফিকেশন">Technical Specifications</h3>
+<p data-en="Prepare clear and measurable technical specifications." data-bn="স্পষ্ট ও পরিমাপযোগ্য কারিগরি স্পেসিফিকেশন প্রস্তুত করুন।">Prepare clear and measurable technical specifications.</p>
+</div>
+
+<div class="card">
+<div class="icon">📑</div>
+<h3 data-en="Contract Agreement" data-bn="চুক্তি সম্পাদন">Contract Agreement</h3>
+<p data-en="Explore agreement preparation and contract formalities." data-bn="চুক্তিপত্র প্রস্তুতি ও চুক্তি সম্পাদনের আনুষ্ঠানিকতা জানুন।">Explore agreement preparation and contract formalities.</p>
+</div>
+</div>
+
+<div class="notice">
+<strong data-en="Important Learning Note" data-bn="গুরুত্বপূর্ণ শিক্ষণীয় বিষয়">Important Learning Note</strong>
+<p data-en="This is an independent educational platform. Always verify procurement procedures against the applicable laws, rules, standard documents and official e-GP instructions." data-bn="এটি একটি স্বতন্ত্র শিক্ষামূলক প্ল্যাটফর্ম। ক্রয়সংক্রান্ত কার্যক্রমের ক্ষেত্রে সর্বদা প্রযোজ্য আইন, বিধিমালা, স্ট্যান্ডার্ড ডকুমেন্ট এবং সরকারি e-GP নির্দেশনা যাচাই করুন।">This is an independent educational platform. Always verify procurement procedures against the applicable laws, rules, standard documents and official e-GP instructions.</p>
 </div>
 </section>
 
 <section class="section" id="resources">
-<div class="heading"><h2>Learning Resources</h2><p>Useful materials for procurement learning.</p></div>
+<div class="heading">
+<h2 data-en="Learning Resources" data-bn="শিক্ষণীয় রিসোর্স">Learning Resources</h2>
+<p data-en="Useful materials for practical procurement learning." data-bn="ব্যবহারিক ক্রয় কার্যক্রম শেখার জন্য প্রয়োজনীয় উপকরণ।">Useful materials for practical procurement learning.</p>
+</div>
 <div class="grid">
-<div class="card"><div class="icon">📂</div><h3>Document Templates</h3><p>Templates for practical procurement documentation.</p></div>
-<div class="card"><div class="icon">📚</div><h3>Rules & Guidelines</h3><p>Reference materials and procurement guidelines.</p></div>
+<div class="card">
+<div class="icon">📂</div>
+<h3 data-en="Document Templates" data-bn="ডকুমেন্ট টেমপ্লেট">Document Templates</h3>
+<p data-en="Explore sample procurement documents and templates." data-bn="নমুনা ক্রয়সংক্রান্ত ডকুমেন্ট ও টেমপ্লেট দেখুন।">Explore sample procurement documents and templates.</p>
+</div>
+<div class="card">
+<div class="icon">📚</div>
+<h3 data-en="Rules & Guidelines" data-bn="বিধিমালা ও নির্দেশিকা">Rules & Guidelines</h3>
+<p data-en="Explore procurement laws, rules and official guidelines." data-bn="ক্রয় আইন, বিধিমালা ও সরকারি নির্দেশিকা সম্পর্কে জানুন।">Explore procurement laws, rules and official guidelines.</p>
+</div>
 </div>
 </section>
 
 <footer>
 <h3>e-GP MASTERCLASS BANGLADESH</h3>
-<p>Learn • Practice • Master</p>
-<p>Independent Educational Platform | 2026</p>
+<p data-en="Learn • Practice • Master" data-bn="শিখুন • অনুশীলন করুন • দক্ষ হোন">Learn • Practice • Master</p>
+<p data-en="Independent Educational Platform | 2026" data-bn="স্বতন্ত্র শিক্ষামূলক প্ল্যাটফর্ম | ২০২৬">Independent Educational Platform | 2026</p>
 </footer>
+
+<script>
+function setLang(lang){
+document.documentElement.lang=lang;
+
+document.querySelectorAll('[data-en]').forEach(function(el){
+el.textContent=el.getAttribute('data-'+lang);
+});
+
+document.getElementById('enBtn').classList.toggle('active',lang==='en');
+document.getElementById('bnBtn').classList.toggle('active',lang==='bn');
+
+document.title=lang==='bn'?'ই-জিপি মাস্টারক্লাস বাংলাদেশ':'e-GP Masterclass Bangladesh';
+}
+</script>
 
 </body>
 </html>
