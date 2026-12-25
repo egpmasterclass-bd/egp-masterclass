@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tender Evaluation | e-GP Masterclass</title>
+<style>
+:root{--navy:#101d35;--teal:#12b8a6;--gold:#f3bd54;--bg:#f3f6fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#26364c;line-height:1.75}
+header{background:var(--navy);padding:16px 7%;color:white;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:20px;font-weight:bold}.logo span{color:var(--gold)}
+header a{color:white;text-decoration:none}
+.lang button{padding:7px 13px;border:1px solid var(--teal);background:transparent;color:white;border-radius:20px;cursor:pointer}
+.lang button.active{background:var(--teal);color:var(--navy)}
+.hero{background:linear-gradient(120deg,var(--navy),#24516b);color:white;padding:55px 8%}
+.hero small{color:var(--gold);font-weight:bold}
+.hero h1{font-size:clamp(29px,4vw,43px);margin:12px 0}
+.hero p{max-width:760px;color:#dce7f3}
+.container{max-width:1150px;margin:35px auto;padding:0 20px;display:grid;grid-template-columns:270px 1fr;gap:25px;align-items:start}
+.sidebar,.content{background:white;border-radius:13px;box-shadow:0 4px 18px #101d3510}
+.sidebar{padding:22px;position:sticky;top:15px}
+.sidebar h3{color:var(--navy);margin-bottom:12px}
+.sidebar a{display:block;text-decoration:none;color:#42536a;padding:8px 10px;border-radius:6px;font-size:14px}
+.sidebar a:hover{background:#e9f8f6;color:#078e83}
+.content{padding:30px}
+.content h2{color:var(--navy);margin-bottom:12px}
+.content h3{color:#087f79;margin:18px 0 8px}
+.content p{margin:8px 0}
+.lesson{border-bottom:1px solid #e9edf2;padding-bottom:24px;margin-bottom:24px;scroll-margin-top:20px}
+.lesson:last-child{border:0}
+ul{padding-left:23px;margin:10px 0}
+li{margin:5px 0}
+.note,.warning{padding:14px 17px;margin:15px 0;border-radius:5px}
+.note{background:#e9f8f6;border-left:4px solid var(--teal)}
+.warning{background:#fff7e8;border-left:4px solid var(--gold)}
+.complete-btn{background:var(--teal);color:#092d35;border:0;padding:9px 15px;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:12px}
+.progress-wrap{background:#e8edf3;height:9px;border-radius:20px;margin:12px 0;overflow:hidden}
+#progress{background:var(--teal);height:100%;width:0%;transition:.3s}
+.quiz{background:#f4f8fc;border-radius:10px;padding:22px;margin-top:20px}
+.quiz button.answer{display:block;width:100%;text-align:left;padding:11px;margin:8px 0;background:white;border:1px solid #dce4ed;border-radius:7px;cursor:pointer;color:#26364c}
+#result{font-weight:bold;margin-top:12px}
+.term{display:inline-block;background:#eef2f8;padding:4px 9px;border-radius:5px;margin:4px;font-size:13px}
+footer{background:#0a1426;color:#bdc8d7;text-align:center;padding:25px;font-size:13px}
+footer strong{color:var(--gold)}
+@media(max-width:800px){.container{grid-template-columns:1fr}.sidebar{position:static}.content{padding:20px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo"><a href="index.html">e-GP <span>MASTERCLASS</span></a></div>
+<div class="lang">
+<button id="enBtn" class="active" onclick="setLanguage('en')">EN</button>
+<button id="bnBtn" onclick="setLanguage('bn')">বাংলা</button>
+</div>
+</header>
+
+<section class="hero">
+<small data-en="COURSE 04 | PROCUREMENT TRAINING" data-bn="কোর্স ০৪ | প্রকিউরমেন্ট প্রশিক্ষণ">COURSE 04 | PROCUREMENT TRAINING</small>
+<h1 data-en="Tender Evaluation" data-bn="টেন্ডার মূল্যায়ন">Tender Evaluation</h1>
+<p data-en="Understand the tender evaluation process, TEC responsibilities, preliminary examination, responsiveness, technical and financial evaluation, and evaluation reporting."
+data-bn="টেন্ডার মূল্যায়ন প্রক্রিয়া, TEC-এর দায়িত্ব, প্রাথমিক পরীক্ষা, Responsiveness, কারিগরি ও আর্থিক মূল্যায়ন এবং মূল্যায়ন প্রতিবেদন সম্পর্কে জানুন।">
+Understand the tender evaluation process, TEC responsibilities, preliminary examination, responsiveness, technical and financial evaluation, and evaluation reporting.
+</p>
+</section>
+
+<div class="container">
+<aside class="sidebar">
+<h3 data-en="Course Contents" data-bn="কোর্সের বিষয়বস্তু">Course Contents</h3>
+<div class="progress-wrap"><div id="progress"></div></div>
+<p id="progressText" style="font-size:12px;color:#65748b;margin-bottom:12px">0 of 7 lessons completed</p>
+<a href="#l1">01. TEC & Responsibilities</a>
+<a href="#l2">02. Tender Opening</a>
+<a href="#l3">03. Preliminary Examination</a>
+<a href="#l4">04. Responsiveness</a>
+<a href="#l5">05. Technical Evaluation</a>
+<a href="#l6">06. Financial Evaluation</a>
+<a href="#l7">07. Evaluation Report</a>
+<a href="#quiz">Practice Quiz</a>
+<a href="index.html" style="margin-top:15px;color:#078e83;font-weight:bold">← Back to Home</a>
+</aside>
+
+<main class="content">
+
+<section class="lesson" id="l1">
+<h2 data-en="Lesson 01: Tender Evaluation Committee (TEC)" data-bn="পাঠ ০১: টেন্ডার মূল্যায়ন কমিটি (TEC)">Lesson 01: Tender Evaluation Committee (TEC)</h2>
+<p data-en="The Tender Evaluation Committee is responsible for examining and evaluating tenders in accordance with the applicable procurement rules and the requirements stated in the tender document."
+data-bn="Tender Evaluation Committee বা TEC প্রযোজ্য ক্রয় বিধিমালা এবং টেন্ডার ডকুমেন্টে উল্লেখিত শর্ত অনুযায়ী দরপত্র পরীক্ষা ও মূল্যায়নের দায়িত্ব পালন করে।">
+The Tender Evaluation Committee is responsible for examining and evaluating tenders in accordance with the applicable procurement rules and the requirements stated in the tender document.
+</p>
+<h3 data-en="Typical Responsibilities" data-bn="সাধারণ দায়িত্ব">Typical Responsibilities</h3>
+<ul>
+<li data-en="Examine submitted tenders." data-bn="জমাকৃত দরপত্র পরীক্ষা করা।">Examine submitted tenders.</li>
+<li data-en="Apply the published evaluation criteria consistently." data-bn="প্রকাশিত মূল্যায়ন মানদণ্ড ধারাবাহিকভাবে প্রয়োগ করা।">Apply the published evaluation criteria consistently.</li>
+<li data-en="Assess tenderer eligibility and qualification." data-bn="দরদাতার যোগ্যতা ও সক্ষমতা যাচাই করা।">Assess tenderer eligibility and qualification.</li>
+<li data-en="Evaluate technical and financial aspects as required." data-bn="প্রয়োজন অনুযায়ী কারিগরি ও আর্থিক বিষয় মূল্যায়ন করা।">Evaluate technical and financial aspects as required.</li>
+<li data-en="Prepare the evaluation report and recommendations." data-bn="মূল্যায়ন প্রতিবেদন ও সুপারিশ প্রস্তুত করা।">Prepare the evaluation report and recommendations.</li>
+</ul>
+<div class="note"><strong>Important:</strong> TEC members should maintain confidentiality, impartiality and proper documentation throughout the evaluation process.</div>
+<button class="complete-btn" onclick="completeLesson(1)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l2">
+<h2 data-en="Lesson 02: Tender Opening" data-bn="পাঠ ০২: টেন্ডার ওপেনিং">Lesson 02: Tender Opening</h2>
+<p data-en="Tender opening is the formal process of opening tenders submitted through the procurement system after the submission deadline, following the applicable procedures."
+data-bn="জমাদানের সময়সীমা শেষ হওয়ার পর প্রযোজ্য পদ্ধতি অনুসরণ করে ক্রয় সিস্টেমে জমাকৃত দরপত্র আনুষ্ঠানিকভাবে খোলার প্রক্রিয়াকে Tender Opening বলা হয়।">
+Tender opening is the formal process of opening tenders submitted through the procurement system after the submission deadline, following the applicable procedures.
+</p>
+<h3 data-en="Key Activities" data-bn="প্রধান কার্যক্রম">Key Activities</h3>
+<ul>
+<li data-en="Follow the scheduled opening time and system procedure." data-bn="নির্ধারিত সময় ও সিস্টেমের পদ্ধতি অনুসরণ করা।">Follow the scheduled opening time and system procedure.</li>
+<li data-en="Record the information made available at opening." data-bn="ওপেনিংয়ের সময় প্রদর্শিত তথ্য রেকর্ড করা।">Record the information made available at opening.</li>
+<li data-en="Check the opening record and relevant system documents." data-bn="ওপেনিং রেকর্ড ও সংশ্লিষ্ট সিস্টেম ডকুমেন্ট যাচাই করা।">Check the opening record and relevant system documents.</li>
+<li data-en="Maintain the required procurement records." data-bn="প্রয়োজনীয় ক্রয় রেকর্ড সংরক্ষণ করা।">Maintain the required procurement records.</li>
+</ul>
+<div class="warning">Tender opening and tender evaluation are separate stages. Opening information alone does not establish that a tender is responsive or qualified.</div>
+<button class="complete-btn" onclick="completeLesson(2)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l3">
+<h2 data-en="Lesson 03: Preliminary Examination" data-bn="পাঠ ০৩: প্রাথমিক পরীক্ষা">Lesson 03: Preliminary Examination</h2>
+<p data-en="Preliminary examination checks whether tenders contain the required information and meet the basic submission requirements stated in the tender document."
+data-bn="প্রাথমিক পরীক্ষায় দেখা হয় দরপত্রে প্রয়োজনীয় তথ্য ও কাগজপত্র রয়েছে কি না এবং টেন্ডার ডকুমেন্টের মৌলিক জমাদান শর্ত পূরণ হয়েছে কি না।">
+Preliminary examination checks whether tenders contain the required information and meet the basic submission requirements stated in the tender document.
+</p>
+<h3 data-en="Typical Areas to Examine" data-bn="সাধারণ যাচাইয়ের বিষয়">Typical Areas to Examine</h3>
+<ul>
+<li data-en="Submission of required forms and declarations." data-bn="প্রয়োজনীয় ফরম ও ঘোষণা জমা দেওয়া হয়েছে কি না।">Submission of required forms and declarations.</li>
+<li data-en="Tender security, where required." data-bn="প্রয়োজনীয় ক্ষেত্রে Tender Security।">Tender security, where required.</li>
+<li data-en="Signature and authorization requirements." data-bn="স্বাক্ষর ও অনুমোদনসংক্রান্ত শর্ত।">Signature and authorization requirements.</li>
+<li data-en="Required supporting documents." data-bn="প্রয়োজনীয় সহায়ক কাগজপত্র।">Required supporting documents.</li>
+<li data-en="Compliance with mandatory submission conditions." data-bn="বাধ্যতামূলক জমাদান শর্তের পরিপালন।">Compliance with mandatory submission conditions.</li>
+</ul>
+<div class="note">The evaluation must follow the stated tender requirements and applicable rules. Do not introduce new criteria after tender submission.</div>
+<button class="complete-btn" onclick="completeLesson(3)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l4">
+<h2 data-en="Lesson 04: Tender Responsiveness" data-bn="পাঠ ০৪: দরপত্রের Responsiveness">Lesson 04: Tender Responsiveness</h2>
+<p data-en="Responsiveness means determining whether a tender substantially meets the requirements and conditions of the tender document."
+data-bn="Responsiveness বলতে বোঝায় দরপত্রটি টেন্ডার ডকুমেন্টের গুরুত্বপূর্ণ শর্ত ও চাহিদা যথেষ্টভাবে পূরণ করেছে কি না তা নির্ধারণ করা।">
+Responsiveness means determining whether a tender substantially meets the requirements and conditions of the tender document.
+</p>
+<h3 data-en="Evaluation Considerations" data-bn="মূল্যায়নের বিবেচ্য বিষয়">Evaluation Considerations</h3>
+<ul>
+<li data-en="Compliance with essential technical requirements." data-bn="অত্যাবশ্যক কারিগরি শর্ত পূরণ।">Compliance with essential technical requirements.</li>
+<li data-en="Compliance with important contractual conditions." data-bn="গুরুত্বপূর্ণ চুক্তিগত শর্ত পূরণ।">Compliance with important contractual conditions.</li>
+<li data-en="Required documents and declarations." data-bn="প্রয়োজনীয় কাগজপত্র ও ঘোষণা।">Required documents and declarations.</li>
+<li data-en="Identification of material deviations or reservations." data-bn="গুরুত্বপূর্ণ বিচ্যুতি বা আপত্তি শনাক্ত করা।">Identification of material deviations or reservations.</li>
+</ul>
+<div class="warning"><strong>Remember:</strong> Responsiveness must be determined using the tender document and applicable procurement rules. Minor and material deviations should not be treated as identical.</div>
+<button class="complete-btn" onclick="completeLesson(4)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l5">
+<h2 data-en="Lesson 05: Technical Evaluation" data-bn="পাঠ ০৫: কারিগরি মূল্যায়ন">Lesson 05: Technical Evaluation</h2>
+<p data-en="Technical evaluation assesses whether the offered goods, works or services satisfy the technical specifications and other technical requirements."
+data-bn="কারিগরি মূল্যায়নে যাচাই করা হয় প্রস্তাবিত পণ্য, কার্য বা সেবা নির্ধারিত Technical Specification এবং অন্যান্য কারিগরি চাহিদা পূরণ করে কি না।">
+Technical evaluation assesses whether the offered goods, works or services satisfy the technical specifications and other technical requirements.
+</p>
+<h3 data-en="For Goods Procurement" data-bn="পণ্য ক্রয়ের ক্ষেত্রে">For Goods Procurement</h3>
+<ul>
+<li data-en="Generic name and item description." data-bn="জেনেরিক নাম ও পণ্যের বিবরণ।">Generic name and item description.</li>
+<li data-en="Technical parameters and specifications." data-bn="কারিগরি প্যারামিটার ও স্পেসিফিকেশন।">Technical parameters and specifications.</li>
+<li data-en="Brand, model and country of origin, where required." data-bn="প্রয়োজন অনুযায়ী ব্র্যান্ড, মডেল ও উৎপত্তির দেশ।">Brand, model and country of origin, where required.</li>
+<li data-en="Warranty and after-sales support." data-bn="ওয়ারেন্টি ও বিক্রয়োত্তর সেবা।">Warranty and after-sales support.</li>
+<li data-en="Delivery and performance requirements." data-bn="সরবরাহ ও কার্যক্ষমতার শর্ত।">Delivery and performance requirements.</li>
+</ul>
+<div class="note">Compare the tenderer's offer against the exact published specification and evaluation requirements. Record findings with supporting evidence.</div>
+<button class="complete-btn" onclick="completeLesson(5)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l6">
+<h2 data-en="Lesson 06: Financial Evaluation" data-bn="পাঠ ০৬: আর্থিক মূল্যায়ন">Lesson 06: Financial Evaluation</h2>
+<p data-en="Financial evaluation examines the evaluated tender prices and applies the price adjustment, correction and comparison procedures stated in the tender document."
+data-bn="আর্থিক মূল্যায়নে দরপত্রের মূল্য পরীক্ষা করা হয় এবং টেন্ডার ডকুমেন্টে উল্লেখিত মূল্য সংশোধন, সমন্বয় ও তুলনার পদ্ধতি প্রয়োগ করা হয়।">
+Financial evaluation examines the evaluated tender prices and applies the price adjustment, correction and comparison procedures stated in the tender document.
+</p>
+<h3 data-en="Important Considerations" data-bn="গুরুত্বপূর্ণ বিবেচ্য বিষয়">Important Considerations</h3>
+<ul>
+<li data-en="Check quoted prices and price schedules." data-bn="উদ্ধৃত মূল্য ও Price Schedule যাচাই করা।">Check quoted prices and price schedules.</li>
+<li data-en="Apply arithmetic correction rules where applicable." data-bn="প্রযোজ্য ক্ষেত্রে গাণিতিক সংশোধনের নিয়ম প্রয়োগ করা।">Apply arithmetic correction rules where applicable.</li>
+<li data-en="Consider discounts and adjustments as permitted." data-bn="অনুমোদিত ডিসকাউন্ট ও সমন্বয় বিবেচনা করা।">Consider discounts and adjustments as permitted.</li>
+<li data-en="Apply applicable taxes and other price provisions." data-bn="প্রযোজ্য কর ও অন্যান্য মূল্যসংক্রান্ত বিধান প্রয়োগ করা।">Apply applicable taxes and other price provisions.</li>
+<li data-en="Determine the evaluated price using the stated methodology." data-bn="উল্লেখিত পদ্ধতি অনুযায়ী মূল্যায়িত দর নির্ধারণ করা।">Determine the evaluated price using the stated methodology.</li>
+</ul>
+<div class="warning">The lowest quoted price is not automatically the lowest evaluated responsive tender. Apply the prescribed evaluation methodology.</div>
+<button class="complete-btn" onclick="completeLesson(6)">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="l7">
+<h2 data-en="Lesson 07: Evaluation Report & Recommendation" data-bn="পাঠ ০৭: মূল্যায়ন প্রতিবেদন ও সুপারিশ">Lesson 07: Evaluation Report & Recommendation</h2>
+<p data-en="The evaluation report documents the evaluation process, findings, reasons and recommendations of the committee."
+data-bn="মূল্যায়ন প্রতিবেদনে কমিটির মূল্যায়ন প্রক্রিয়া, পর্যবেক্ষণ, সিদ্ধান্তের কারণ এবং সুপারিশ নথিভুক্ত করা হয়।">
+The evaluation report documents the evaluation process, findings, reasons and recommendations of the committee.
+</p>
+<h3 data-en="Typical Report Contents" data-bn="প্রতিবেদনের সাধারণ বিষয়বস্তু">Typical Report Contents</h3>
+<ul>
+<li data-en="Procurement and tender identification information." data-bn="ক্রয় ও টেন্ডার শনাক্তকরণ তথ্য।">Procurement and tender identification information.</li>
+<li data-en="Tender opening and participation information." data-bn="টেন্ডার ওপেনিং ও অংশগ্রহণের তথ্য।">Tender opening and participation information.</li>
+<li data-en="Preliminary examination findings." data-bn="প্রাথমিক পরীক্ষার ফলাফল।">Preliminary examination findings.</li>
+<li data-en="Technical evaluation results." data-bn="কারিগরি মূল্যায়নের ফলাফল।">Technical evaluation results.</li>
+<li data-en="Financial evaluation and comparison." data-bn="আর্থিক মূল্যায়ন ও তুলনা।">Financial evaluation and comparison.</li>
+<li data-en="Reasons for decisions and recommendations." data-bn="সিদ্ধান্তের কারণ ও সুপারিশ।">Reasons for decisions and recommendations.</li>
+</ul>
+<div class="note">A sound evaluation report should be transparent, evidence-based, consistent with the tender document and properly approved through the prescribed process.</div>
+<button class="complete-btn" onclick="completeLesson(7)">Mark Lesson Complete ✓</button>
+</section>
+
+<section id="quiz" class="quiz">
+<h2 data-en="Practice Quiz" data-bn="অনুশীলনী পরীক্ষা">Practice Quiz</h2>
+<p data-en="Test your knowledge of Tender Evaluation." data-bn="Tender Evaluation বিষয়ে তোমার জ্ঞান যাচাই করো।">Test your knowledge of Tender Evaluation.</p>
+<div id="questionBox"></div>
+<div id="result"></div>
+<button class="complete-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+</section>
+
+<section style="margin-top:30px">
+<h2 data-en="Important Procurement Terms" data-bn="গুরুত্বপূর্ণ Procurement Terms">Important Procurement Terms</h2>
+<div>
+<span class="term">TEC – Tender Evaluation Committee</span>
+<span class="term">PE – Procuring Entity</span>
+<span class="term">ITT – Instructions to Tenderers</span>
+<span class="term">TDS – Tender Data Sheet</span>
+<span class="term">OCE – Official Cost Estimate</span>
+<span class="term">NOA – Notification of Award</span>
+<span class="term">Responsive Tender</span>
+<span class="term">Evaluation Report</span>
+</div>
+</section>
+
+<section style="margin-top:25px">
+<h2 data-en="Official Learning Resources" data-bn="অফিসিয়াল শেখার উৎস">Official Learning Resources</h2>
+<ul>
+<li><a href="https://www.eprocure.gov.bd/" target="_blank" rel="noopener">Bangladesh e-GP Portal</a></li>
+<li><a href="https://www.bppa.gov.bd/" target="_blank" rel="noopener">Bangladesh Public Procurement Authority (BPPA)</a></li>
+</ul>
+</section>
+
+</main>
+</div>
+
+<footer>
+<strong>e-GP MASTERCLASS BANGLADESH</strong>
+<p>Independent Educational Initiative | © 2026</p>
+<p>Not an official government website.</p>
+</footer>
+
+<script>
+function setLanguage(language){
+document.documentElement.lang=language;
+document.querySelectorAll("[data-en]").forEach(function(el){
+el.textContent=el.getAttribute("data-"+language);
+});
+document.getElementById("enBtn").classList.toggle("active",language==="en");
+document.getElementById("bnBtn").classList.toggle("active",language==="bn");
+}
+
+let completed=new Set();
+function completeLesson(n){
+completed.add(n);
+let percent=Math.round(completed.size/7*100);
+document.getElementById("progress").style.width=percent+"%";
+document.getElementById("progressText").textContent=completed.size+" of 7 lessons completed ("+percent+"%)";
+}
+
+const questions=[
+{q:"What does TEC stand for?",b:"TEC-এর পূর্ণরূপ কী?",o:["Tender Evaluation Committee","Tender Entry Certificate","Technical Estimate Cost"],ob:["টেন্ডার ইভ্যালুয়েশন কমিটি","টেন্ডার এন্ট্রি সার্টিফিকেট","টেকনিক্যাল এস্টিমেট কস্ট"],a:0,e:"TEC means Tender Evaluation Committee."},
+{q:"What is the purpose of preliminary examination?",b:"প্রাথমিক পরীক্ষার উদ্দেশ্য কী?",o:["To select a brand","To check basic submission requirements","To publish the tender"],ob:["ব্র্যান্ড নির্বাচন","মৌলিক জমাদান শর্ত যাচাই","টেন্ডার প্রকাশ"],a:1,e:"It checks basic submission requirements."},
+{q:"What does responsiveness assess?",b:"Responsiveness কী যাচাই করে?",o:["Whether the tender substantially meets the requirements","Only the tenderer's address","Only the lowest price"],ob:["দরপত্র গুরুত্বপূর্ণ শর্ত পূরণ করেছে কি না","শুধু দরদাতার ঠিকানা","শুধু সর্বনিম্ন মূল্য"],a:0,e:"Responsiveness assesses compliance with tender requirements."},
+{q:"Which stage examines offered technical specifications?",b:"প্রস্তাবিত কারিগরি স্পেসিফিকেশন কোন ধাপে পরীক্ষা করা হয়?",o:["Tender publishing","Technical evaluation","Contract payment"],ob:["টেন্ডার প্রকাশ","কারিগরি মূল্যায়ন","চুক্তির পেমেন্ট"],a:1,e:"Technical evaluation examines the offered specifications."},
+{q:"What should an evaluation report contain?",b:"মূল্যায়ন প্রতিবেদনে কী থাকা উচিত?",o:["Only the winner's name","Only the quoted price","Findings, reasons and recommendations"],ob:["শুধু বিজয়ীর নাম","শুধু উদ্ধৃত মূল্য","পর্যবেক্ষণ, সিদ্ধান্তের কারণ ও সুপারিশ"],a:2,e:"The report should document findings and recommendations."}
+];
+
+let current=0,score=0,answered=false;
+function renderQuestion(){
+answered=false;
+let q=questions[current],bn=document.documentElement.lang==="bn";
+let box=document.getElementById("questionBox");
+box.innerHTML="<h3>Question "+(current+1)+" / "+questions.length+"</h3><p>"+(bn?q.b:q.q)+"</p>";
+q.o.forEach(function(option,i){
+let b=document.createElement("button");
+b.className="answer";
+b.textContent=bn?q.ob[i]:option;
+b.onclick=function(){checkAnswer(i)};
+box.appendChild(b);
+});
+document.getElementById("result").textContent="";
+document.getElementById("nextBtn").style.display="none";
+}
+function checkAnswer(i){
+if(answered)return;
+answered=true;
+let q=questions[current],bn=document.documentElement.lang==="bn";
+if(i===q.a)score++;
+document.getElementById("result").textContent=i===q.a?(bn?"সঠিক উত্তর! ":"Correct! ")+q.e:(bn?"সঠিক উত্তর: "+q.ob[q.a]:"Correct answer: "+q.o[q.a]);
+document.getElementById("nextBtn").style.display="block";
+document.getElementById("nextBtn").textContent=current===questions.length-1?(bn?"ফলাফল দেখুন":"Show Result"):(bn?"পরবর্তী প্রশ্ন →":"Next Question →");
+}
+function nextQuestion(){
+if(current<questions.length-1){current++;renderQuestion();}
+else{
+let bn=document.documentElement.lang==="bn";
+document.getElementById("questionBox").innerHTML="";
+document.getElementById("result").textContent=bn?"তোমার স্কোর: "+score+" / "+questions.length:"Your Score: "+score+" / "+questions.length;
+document.getElementById("nextBtn").style.display="none";
+let b=document.createElement("button");
+b.className="complete-btn";
+b.textContent=bn?"আবার পরীক্ষা দাও":"Try Again";
+b.onclick=function(){current=0;score=0;renderQuestion();};
+document.getElementById("questionBox").appendChild(b);
+}
+}
+renderQuestion();
+</script>
+</body>
+</html>
