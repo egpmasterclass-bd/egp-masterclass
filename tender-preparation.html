@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tender Preparation | e-GP Masterclass Bangladesh</title>
+<style>
+:root {
+  --navy:#101d35;
+  --navy2:#1b3558;
+  --teal:#12b8a6;
+  --gold:#f3bd54;
+  --bg:#f3f6fa;
+  --text:#26364c;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+}
+header {
+  background:var(--navy);
+  padding:17px 7%;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo {font-size:20px;font-weight:bold}
+.logo span {color:var(--gold)}
+header a {color:white;text-decoration:none}
+.lang button {
+  padding:7px 13px;
+  border:1px solid var(--teal);
+  background:transparent;
+  color:white;
+  border-radius:20px;
+  cursor:pointer;
+}
+.lang button.active {background:var(--teal);color:var(--navy)}
+.hero {
+  background:linear-gradient(120deg,var(--navy),#24516b);
+  color:white;
+  padding:55px 8%;
+}
+.hero small {color:var(--gold);font-weight:bold;letter-spacing:1px}
+.hero h1 {font-size:clamp(29px,4vw,43px);margin:12px 0}
+.hero p {color:#dce7f3;max-width:750px}
+.container {
+  max-width:1150px;
+  margin:35px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:270px 1fr;
+  gap:25px;
+  align-items:start;
+}
+.sidebar,.content {
+  background:white;
+  border-radius:13px;
+  box-shadow:0 4px 18px rgba(16,29,53,.06);
+}
+.sidebar {padding:22px;position:sticky;top:15px}
+.sidebar h3 {color:var(--navy);margin-bottom:12px}
+.sidebar a {
+  display:block;
+  text-decoration:none;
+  color:#42536a;
+  padding:9px 10px;
+  border-radius:6px;
+  font-size:14px;
+}
+.sidebar a:hover {background:#e9f8f6;color:#078e83}
+.content {padding:30px}
+.content h2 {color:var(--navy);margin-bottom:12px}
+.content h3 {color:#087f79;margin:20px 0 8px}
+.content p {margin:8px 0}
+.lesson {
+  border-bottom:1px solid #e9edf2;
+  padding-bottom:25px;
+  margin-bottom:25px;
+  scroll-margin-top:20px;
+}
+.lesson:last-child {border-bottom:0}
+ul {padding-left:23px;margin:10px 0}
+li {margin:5px 0}
+.note {
+  background:#e9f8f6;
+  border-left:4px solid var(--teal);
+  padding:14px 17px;
+  margin:15px 0;
+  border-radius:5px;
+}
+.warning {
+  background:#fff7e8;
+  border-left:4px solid var(--gold);
+  padding:14px 17px;
+  margin:15px 0;
+  border-radius:5px;
+}
+.term {
+  display:inline-block;
+  background:#eef2f8;
+  padding:4px 9px;
+  border-radius:5px;
+  margin:4px;
+  font-size:13px;
+}
+.quiz {
+  background:#f4f8fc;
+  border-radius:10px;
+  padding:22px;
+  margin-top:20px;
+}
+.quiz button {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:11px 13px;
+  margin:8px 0;
+  background:white;
+  border:1px solid #dce4ed;
+  border-radius:7px;
+  cursor:pointer;
+  color:var(--text);
+}
+.quiz button:hover {border-color:var(--teal)}
+#result {font-weight:bold;margin-top:12px}
+.progress-wrap {
+  background:#e8edf3;
+  height:9px;
+  border-radius:20px;
+  margin:12px 0;
+  overflow:hidden;
+}
+#progress {
+  background:var(--teal);
+  height:100%;
+  width:0%;
+  transition:.3s;
+}
+.complete-btn {
+  background:var(--teal);
+  color:#092d35;
+  border:0;
+  padding:9px 15px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:12px;
+}
+footer {
+  background:#0a1426;
+  color:#bdc8d7;
+  text-align:center;
+  padding:25px;
+  font-size:13px;
+}
+footer strong {color:var(--gold)}
+@media(max-width:800px) {
+  .container {grid-template-columns:1fr}
+  .sidebar {position:static}
+  .content {padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <a href="index.html">e-GP <span>MASTERCLASS</span></a>
+  </div>
+  <div class="lang">
+    <button id="enBtn" class="active" onclick="setLanguage('en')">EN</button>
+    <button id="bnBtn" onclick="setLanguage('bn')">বাংলা</button>
+  </div>
+</header>
+
+<section class="hero">
+  <small data-en="COURSE 02 | PROCUREMENT TRAINING"
+         data-bn="কোর্স ০২ | প্রকিউরমেন্ট প্রশিক্ষণ">
+    COURSE 02 | PROCUREMENT TRAINING
+  </small>
+  <h1 data-en="Tender Preparation"
+      data-bn="টেন্ডার প্রস্তুতকরণ">Tender Preparation</h1>
+  <p data-en="Learn how to prepare procurement requirements, cost estimates, technical specifications and tender documents in a structured way."
+     data-bn="প্রকিউরমেন্টের চাহিদা, ব্যয় প্রাক্কলন, কারিগরি স্পেসিফিকেশন এবং টেন্ডার ডকুমেন্ট সঠিকভাবে প্রস্তুত করার পদ্ধতি শিখুন।">
+    Learn how to prepare procurement requirements, cost estimates, technical specifications and tender documents in a structured way.
+  </p>
+</section>
+
+<div class="container">
+
+<aside class="sidebar">
+  <h3 data-en="Course Contents" data-bn="কোর্সের বিষয়বস্তু">Course Contents</h3>
+  <div class="progress-wrap"><div id="progress"></div></div>
+  <p id="progressText" style="font-size:12px;color:#65748b;margin-bottom:12px">0 of 7 lessons completed</p>
+
+  <a href="#lesson1" data-en="01. Procurement Planning" data-bn="০১. প্রকিউরমেন্ট পরিকল্পনা">01. Procurement Planning</a>
+  <a href="#lesson2" data-en="02. Requirement Assessment" data-bn="০২. চাহিদা নির্ধারণ">02. Requirement Assessment</a>
+  <a href="#lesson3" data-en="03. Official Cost Estimate" data-bn="০৩. অফিসিয়াল কস্ট এস্টিমেট">03. Official Cost Estimate</a>
+  <a href="#lesson4" data-en="04. Technical Specifications" data-bn="০৪. কারিগরি স্পেসিফিকেশন">04. Technical Specifications</a>
+  <a href="#lesson5" data-en="05. Qualification Criteria" data-bn="০৫. যোগ্যতার শর্তাবলি">05. Qualification Criteria</a>
+  <a href="#lesson6" data-en="06. Tender Documents" data-bn="০৬. টেন্ডার ডকুমেন্ট">06. Tender Documents</a>
+  <a href="#lesson7" data-en="07. Final Checklist" data-bn="০৭. চূড়ান্ত যাচাই">07. Final Checklist</a>
+  <a href="#quiz" data-en="Practice Quiz" data-bn="অনুশীলনী">Practice Quiz</a>
+  <a href="index.html" style="margin-top:15px;color:#078e83;font-weight:bold">← Back to Home</a>
+</aside>
+
+<main class="content">
+
+<section class="lesson" id="lesson1">
+<h2 data-en="Lesson 01: Procurement Planning"
+    data-bn="পাঠ ০১: প্রকিউরমেন্ট পরিকল্পনা">Lesson 01: Procurement Planning</h2>
+
+<p data-en="Procurement planning is the process of identifying what an organization needs, why it is needed, when it is required and how it will be procured."
+   data-bn="প্রকিউরমেন্ট পরিকল্পনা হলো কোনো প্রতিষ্ঠানের কী প্রয়োজন, কেন প্রয়োজন, কখন প্রয়োজন এবং কীভাবে ক্রয় করা হবে তা নির্ধারণের প্রক্রিয়া।">
+Procurement planning is the process of identifying what an organization needs, why it is needed, when it is required and how it will be procured.
+</p>
+
+<h3 data-en="Key Activities" data-bn="প্রধান কার্যক্রম">Key Activities</h3>
+<ul>
+<li data-en="Identify the actual requirement." data-bn="প্রকৃত চাহিদা নির্ধারণ করা।">Identify the actual requirement.</li>
+<li data-en="Review available budget and funding." data-bn="বরাদ্দকৃত বাজেট ও অর্থের সংস্থান যাচাই করা।">Review available budget and funding.</li>
+<li data-en="Determine the procurement method according to applicable rules." data-bn="প্রযোজ্য বিধি অনুযায়ী ক্রয় পদ্ধতি নির্ধারণ করা।">Determine the procurement method according to applicable rules.</li>
+<li data-en="Prepare a realistic procurement schedule." data-bn="বাস্তবসম্মত ক্রয় সময়সূচি প্রস্তুত করা।">Prepare a realistic procurement schedule.</li>
+<li data-en="Obtain necessary administrative approvals." data-bn="প্রয়োজনীয় প্রশাসনিক অনুমোদন গ্রহণ করা।">Obtain necessary administrative approvals.</li>
+</ul>
+<div class="note">
+<strong>Important:</strong>
+<span data-en="Procurement planning should be consistent with the approved budget, actual needs and applicable procurement rules."
+data-bn="প্রকিউরমেন্ট পরিকল্পনা অনুমোদিত বাজেট, প্রকৃত চাহিদা এবং প্রযোজ্য ক্রয় বিধির সঙ্গে সামঞ্জস্যপূর্ণ হতে হবে।">
+Procurement planning should be consistent with the approved budget, actual needs and applicable procurement rules.
+</span>
+</div>
+<button class="complete-btn" onclick="completeLesson(1)" data-en="Mark Lesson Complete ✓" data-bn="পাঠ সম্পন্ন হিসেবে চিহ্নিত করুন ✓">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="lesson2">
+<h2 data-en="Lesson 02: Requirement Assessment"
+    data-bn="পাঠ ০২: চাহিদা নির্ধারণ">Lesson 02: Requirement Assessment</h2>
+
+<p data-en="A clear requirement helps the Procuring Entity prepare an appropriate tender and avoid unnecessary purchases."
+   data-bn="সুস্পষ্ট চাহিদা Procuring Entity-কে উপযুক্ত টেন্ডার প্রস্তুত করতে এবং অপ্রয়োজনীয় ক্রয় এড়াতে সহায়তা করে।">
+A clear requirement helps the Procuring Entity prepare an appropriate tender and avoid unnecessary purchases.
+</p>
+
+<h3 data-en="What should be assessed?" data-bn="কী কী যাচাই করতে হবে?">What should be assessed?</h3>
+<ul>
+<li data-en="Quantity required and expected consumption." data-bn="প্রয়োজনীয় পরিমাণ এবং সম্ভাব্য ব্যবহার।">Quantity required and expected consumption.</li>
+<li data-en="Existing stock and available inventory." data-bn="বর্তমান মজুত ও ইনভেন্টরি।">Existing stock and available inventory.</li>
+<li data-en="Delivery location and required delivery period." data-bn="সরবরাহের স্থান এবং প্রয়োজনীয় সময়সীমা।">Delivery location and required delivery period.</li>
+<li data-en="Storage, installation and maintenance requirements." data-bn="সংরক্ষণ, স্থাপন ও রক্ষণাবেক্ষণের প্রয়োজনীয়তা।">Storage, installation and maintenance requirements.</li>
+<li data-en="Quality, safety and performance requirements." data-bn="গুণগত মান, নিরাপত্তা ও কার্যক্ষমতার চাহিদা।">Quality, safety and performance requirements.</li>
+</ul>
+
+<div class="warning">
+<strong>Remember:</strong>
+<span data-en="Avoid unnecessarily restrictive requirements that may limit fair competition."
+data-bn="অপ্রয়োজনীয়ভাবে সীমাবদ্ধ শর্ত দেওয়া থেকে বিরত থাকতে হবে, যা ন্যায্য প্রতিযোগিতা বাধাগ্রস্ত করতে পারে।">
+Avoid unnecessarily restrictive requirements that may limit fair competition.
+</span>
+</div>
+<button class="complete-btn" onclick="completeLesson(2)" data-en="Mark Lesson Complete ✓" data-bn="পাঠ সম্পন্ন হিসেবে চিহ্নিত করুন ✓">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="lesson3">
+<h2 data-en="Lesson 03: Official Cost Estimate (OCE)"
+    data-bn="পাঠ ০৩: অফিসিয়াল কস্ট এস্টিমেট (OCE)">Lesson 03: Official Cost Estimate (OCE)</h2>
+
+<p data-en="An Official Cost Estimate is the Procuring Entity's estimate of the expected procurement cost, prepared using relevant market information and applicable procedures."
+   data-bn="Official Cost Estimate বা OCE হলো প্রাসঙ্গিক বাজার তথ্য ও প্রযোজ্য পদ্ধতি অনুসরণ করে Procuring Entity কর্তৃক প্রস্তুতকৃত সম্ভাব্য ক্রয় ব্যয়ের প্রাক্কলন।">
+An Official Cost Estimate is the Procuring Entity's estimate of the expected procurement cost, prepared using relevant market information and applicable procedures.
+</p>
+
+<h3 data-en="Typical Considerations" data-bn="সাধারণ বিবেচ্য বিষয়">Typical Considerations</h3>
+<ul>
+<li data-en="Recent market price information." data-bn="সাম্প্রতিক বাজারদর।">Recent market price information.</li>
+<li data-en="Previous procurement and contract prices, where relevant." data-bn="প্রাসঙ্গিক ক্ষেত্রে পূর্ববর্তী ক্রয় ও চুক্তিমূল্য।">Previous procurement and contract prices, where relevant.</li>
+<li data-en="Quantity and technical requirements." data-bn="পরিমাণ ও কারিগরি চাহিদা।">Quantity and technical requirements.</li>
+<li data-en="Applicable taxes, duties and other cost components." data-bn="প্রযোজ্য কর, শুল্ক এবং অন্যান্য ব্যয়ের উপাদান।">Applicable taxes, duties and other cost components.</li>
+<li data-en="Preparation, review and approval as required." data-bn="প্রয়োজন অনুযায়ী প্রস্তুত, যাচাই ও অনুমোদন।">Preparation, review and approval as required.</li>
+</ul>
+
+<div class="note">
+<strong>OCE:</strong>
+<span data-en="The estimate should be realistic, properly supported and handled confidentially according to applicable requirements."
+data-bn="প্রাক্কলন বাস্তবসম্মত, যথাযথ তথ্য-প্রমাণসমর্থিত এবং প্রযোজ্য নিয়ম অনুযায়ী গোপনীয়ভাবে সংরক্ষিত হতে হবে।">
+The estimate should be realistic, properly supported and handled confidentially according to applicable requirements.
+</span>
+</div>
+<button class="complete-btn" onclick="completeLesson(3)" data-en="Mark Lesson Complete ✓" data-bn="পাঠ সম্পন্ন হিসেবে চিহ্নিত করুন ✓">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="lesson4">
+<h2 data-en="Lesson 04: Technical Specifications"
+    data-bn="পাঠ ০৪: কারিগরি স্পেসিফিকেশন">Lesson 04: Technical Specifications</h2>
+
+<p data-en="Technical specifications describe the required characteristics, quality, performance and functionality of the goods, works or services."
+   data-bn="কারিগরি স্পেসিফিকেশনে পণ্য, কার্য বা সেবার প্রয়োজনীয় বৈশিষ্ট্য, গুণগত মান, কার্যক্ষমতা ও কার্যকারিতা বর্ণনা করা হয়।">
+Technical specifications describe the required characteristics, quality, performance and functionality of the goods, works or services.
+</p>
+
+<h3 data-en="Important Elements" data-bn="গুরুত্বপূর্ণ উপাদান">Important Elements</h3>
+<ul>
+<li data-en="Generic name or clear description of the item." data-bn="পণ্যের জেনেরিক নাম অথবা সুস্পষ্ট বিবরণ।">Generic name or clear description of the item.</li>
+<li data-en="Required technical parameters and standards." data-bn="প্রয়োজনীয় কারিগরি প্যারামিটার ও মান।">Required technical parameters and standards.</li>
+<li data-en="Unit of measurement and quantity." data-bn="পরিমাপের একক ও পরিমাণ।">Unit of measurement and quantity.</li>
+<li data-en="Warranty, service and after-sales support, where applicable." data-bn="প্রযোজ্য ক্ষেত্রে ওয়ারেন্টি, সার্ভিস ও বিক্রয়োত্তর সেবা।">Warranty, service and after-sales support, where applicable.</li>
+<li data-en="Delivery, installation and training requirements, if needed." data-bn="প্রয়োজন অনুযায়ী সরবরাহ, স্থাপন ও প্রশিক্ষণের শর্ত।">Delivery, installation and training requirements, if needed.</li>
+</ul>
+
+<div class="warning">
+<strong>Good Practice:</strong>
+<span data-en="Specifications should be clear, measurable and non-discriminatory. Avoid unjustified brand-specific requirements."
+data-bn="স্পেসিফিকেশন স্পষ্ট, পরিমাপযোগ্য ও বৈষম্যহীন হওয়া উচিত। যথাযথ কারণ ছাড়া নির্দিষ্ট ব্র্যান্ডের শর্ত পরিহার করতে হবে।">
+Specifications should be clear, measurable and non-discriminatory. Avoid unjustified brand-specific requirements.
+</span>
+</div>
+
+<button class="complete-btn" onclick="completeLesson(4)" data-en="Mark Lesson Complete ✓" data-bn="পাঠ সম্পন্ন হিসেবে চিহ্নিত করুন ✓">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="lesson5">
+<h2 data-en="Lesson 05: Qualification Criteria"
+    data-bn="পাঠ ০৫: যোগ্যতার শর্তাবলি">Lesson 05: Qualification Criteria</h2>
+
+<p data-en="Qualification criteria are used to assess whether a tenderer has the required legal, financial and technical capacity to perform the contract."
+   data-bn="Qualification Criteria-এর মাধ্যমে দরদাতার চুক্তি বাস্তবায়নের জন্য প্রয়োজনীয় আইনগত, আর্থিক ও কারিগরি সক্ষমতা যাচাই করা হয়।">
+Qualification criteria are used to assess whether a tenderer has the required legal, financial and technical capacity to perform the contract.
+</p>
+
+<h3 data-en="Common Areas of Assessment" data-bn="সাধারণ যাচাইয়ের ক্ষেত্র">Common Areas of Assessment</h3>
+<ul>
+<li data-en="Legal eligibility and valid registrations." data-bn="আইনগত যোগ্যতা ও বৈধ নিবন্ধন।">Legal eligibility and valid registrations.</li>
+<li data-en="General and specific experience." data-bn="সাধারণ ও নির্দিষ্ট অভিজ্ঞতা।">General and specific experience.</li>
+<li data-en="Financial capacity and liquidity." data-bn="আর্থিক সক্ষমতা ও তারল্য।">Financial capacity and liquidity.</li>
+<li data-en="Technical personnel and equipment, where applicable." data-bn="প্রযোজ্য ক্ষেত্রে কারিগরি জনবল ও সরঞ্জাম।">Technical personnel and equipment, where applicable.</li>
+<li data-en="Manufacturer authorization or supporting documents, when required." data-bn="প্রয়োজন অনুযায়ী Manufacturer Authorization বা সহায়ক কাগজপত্র।">Manufacturer authorization or supporting documents, when required.</li>
+</ul>
+
+<div class="note">
+<span data-en="Criteria must be relevant to the procurement and proportionate to the contract requirements."
+data-bn="যোগ্যতার শর্তগুলো ক্রয়ের সঙ্গে প্রাসঙ্গিক এবং চুক্তির চাহিদার সঙ্গে সামঞ্জস্যপূর্ণ হতে হবে।">
+Criteria must be relevant to the procurement and proportionate to the contract requirements.
+</span>
+</div>
+<button class="complete-btn" onclick="completeLesson(5)" data-en="Mark Lesson Complete ✓" data-bn="পাঠ সম্পন্ন হিসেবে চিহ্নিত করুন ✓">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="lesson6">
+<h2 data-en="Lesson 06: Tender Documents"
+    data-bn="পাঠ ০৬: টেন্ডার ডকুমেন্ট">Lesson 06: Tender Documents</h2>
+
+<p data-en="Tender documents provide the instructions, requirements, conditions and evaluation framework for a procurement process."
+   data-bn="টেন্ডার ডকুমেন্টে ক্রয় প্রক্রিয়ার নির্দেশনা, চাহিদা, শর্তাবলি এবং মূল্যায়নের কাঠামো উল্লেখ থাকে।">
+Tender documents provide the instructions, requirements, conditions and evaluation framework for a procurement process.
+</p>
+
+<h3 data-en="Common Components" data-bn="সাধারণ উপাদান">Common Components</h3>
+<ul>
+<li><strong>Instructions to Tenderers (ITT)</strong> – <span data-en="Instructions for participation." data-bn="দরপত্রে অংশগ্রহণের নির্দেশনা।">Instructions for participation.</span></li>
+<li><strong>Tender Data Sheet (TDS)</strong> – <span data-en="Procurement-specific information." data-bn="নির্দিষ্ট ক্রয়ের তথ্য।">Procurement-specific information.</span></li>
+<li><strong>General Conditions of Contract (GCC)</strong> – <span data-en="General contractual conditions." data-bn="সাধারণ চুক্তির শর্তাবলি।">General contractual conditions.</span></li>
+<li><strong>Particular Conditions of Contract (PCC)</strong> – <span data-en="Contract-specific conditions." data-bn="নির্দিষ্ট চুক্তির শর্তাবলি।">Contract-specific conditions.</span></li>
+<li><strong>Technical Specifications</strong> – <span data-en="Required technical details." data-bn="প্রয়োজনীয় কারিগরি বিবরণ।">Required technical details.</span></li>
+<li><strong>Price Schedule</strong> – <span data-en="Items, quantities and pricing structure." data-bn="পণ্য, পরিমাণ ও মূল্য কাঠামো।">Items, quantities and pricing structure.</span></li>
+<li><strong>Forms and Declarations</strong> – <span data-en="Required tender forms and declarations." data-bn="প্রয়োজনীয় ফরম ও ঘোষণা।">Required tender forms and declarations.</span></li>
+</ul>
+
+<div class="note">
+<strong>Check carefully:</strong>
+<span data-en="Ensure consistency among the tender notice, TDS, specifications, qualification criteria and price schedule."
+data-bn="Tender Notice, TDS, Specification, Qualification Criteria এবং Price Schedule-এর মধ্যে সামঞ্জস্য নিশ্চিত করতে হবে।">
+Ensure consistency among the tender notice, TDS, specifications, qualification criteria and price schedule.
+</span>
+</div>
+<button class="complete-btn" onclick="completeLesson(6)" data-en="Mark Lesson Complete ✓" data-bn="পাঠ সম্পন্ন হিসেবে চিহ্নিত করুন ✓">Mark Lesson Complete ✓</button>
+</section>
+
+<section class="lesson" id="lesson7">
+<h2 data-en="Lesson 07: Final Tender Preparation Checklist"
+    data-bn="পাঠ ০৭: টেন্ডার প্রস্তুতির চূড়ান্ত চেকলিস্ট">Lesson 07: Final Tender Preparation Checklist</h2>
+
+<p data-en="Before publishing a tender, review the following points:"
+   data-bn="টেন্ডার প্রকাশের আগে নিচের বিষয়গুলো যাচাই করুন:">
+Before publishing a tender, review the following points:
+</p>
+
+<ul>
+<li data-en="Requirement and quantity verified." data-bn="চাহিদা ও পরিমাণ যাচাই করা হয়েছে।">Requirement and quantity verified.</li>
+<li data-en="Budget availability confirmed." data-bn="বাজেটের সংস্থান নিশ্চিত করা হয়েছে।">Budget availability confirmed.</li>
+<li data-en="OCE prepared and processed as required." data-bn="প্রয়োজন অনুযায়ী OCE প্রস্তুত ও প্রক্রিয়াকরণ করা হয়েছে।">OCE prepared and processed as required.</li>
+<li data-en="Technical specifications reviewed." data-bn="কারিগরি স্পেসিফিকেশন যাচাই করা হয়েছে।">Technical specifications reviewed.</li>
+<li data-en="Qualification criteria reviewed." data-bn="যোগ্যতার শর্তাবলি যাচাই করা হয়েছে।">Qualification criteria reviewed.</li>
+<li data-en="Tender documents checked for consistency." data-bn="টেন্ডার ডকুমেন্টের সামঞ্জস্য যাচাই করা হয়েছে।">Tender documents checked for consistency.</li>
+<li data-en="Required approvals obtained." data-bn="প্রয়োজনীয় অনুমোদন গ্রহণ করা হয়েছে।">Required approvals obtained.</li>
+<li data-en="All information entered into e-GP carefully." data-bn="e-GP-তে সব তথ্য সতর্কতার সঙ্গে এন্ট্রি করা হয়েছে।">All information entered into e-GP carefully.</li>
+</ul>
+
+<div class="warning">
+<strong data-en="Final Reminder" data-bn="শেষ কথা">Final Reminder</strong>
+<p data-en="Always follow the current applicable procurement law, rules, standard documents and official instructions. This course is an educational guide, not an official government instruction."
+data-bn="সর্বদা প্রচলিত প্রযোজ্য ক্রয় আইন, বিধিমালা, Standard Documents এবং সরকারি নির্দেশনা অনুসরণ করুন। এই কোর্সটি শিক্ষামূলক নির্দেশিকা, সরকারি নির্দেশনা নয়।">
+Always follow the current applicable procurement law, rules, standard documents and official instructions. This course is an educational guide, not an official government instruction.
+</p>
+</div>
+<button class="complete-btn" onclick="completeLesson(7)" data-en="Mark Lesson Complete ✓" data-bn="পাঠ সম্পন্ন হিসেবে চিহ্নিত করুন ✓">Mark Lesson Complete ✓</button>
+</section>
+
+<section id="quiz" class="quiz">
+<h2 data-en="Practice Quiz" data-bn="অনুশীলনী পরীক্ষা">Practice Quiz</h2>
+<p data-en="Test your understanding of Tender Preparation."
+   data-bn="Tender Preparation বিষয়ে তোমার জ্ঞান যাচাই করো।">
+Test your understanding of Tender Preparation.
+</p>
+
+<div id="questionBox"></div>
+<div id="result"></div>
+<button class="complete-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+</section>
+
+<section style="margin-top:30px">
+<h2 data-en="Useful Procurement Terms" data-bn="গুরুত্বপূর্ণ Procurement Terms">Useful Procurement Terms</h2>
+<div>
+<span class="term">PE – Procuring Entity</span>
+<span class="term">OCE – Official Cost Estimate</span>
+<span class="term">ITT – Instructions to Tenderers</span>
+<span class="term">TDS – Tender Data Sheet</span>
+<span class="term">GCC – General Conditions of Contract</span>
+<span class="term">PCC – Particular Conditions of Contract</span>
+<span class="term">TEC – Tender Evaluation Committee</span>
+<span class="term">NOA – Notification of Award</span>
+<span class="term">PS – Performance Security</span>
+<span class="term">e-GP – Electronic Government Procurement</span>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer>
+<strong>e-GP MASTERCLASS BANGLADESH</strong>
+<p>Independent Educational Initiative | © 2026</p>
+<p>Not an official government website.</p>
+</footer>
+
+<script>
+function setLanguage(language) {
+  document.documentElement.lang = language;
+  document.querySelectorAll("[data-en]").forEach(function(el) {
+    el.textContent = el.getAttribute("data-" + language);
+  });
+  document.getElementById("enBtn").classList.toggle("active",language==="en");
+  document.getElementById("bnBtn").classList.toggle("active",language==="bn");
+}
+
+let completed = new Set();
+
+function completeLesson(number) {
+  completed.add(number);
+  let percent = Math.round((completed.size / 7) * 100);
+  document.getElementById("progress").style.width = percent + "%";
+  document.getElementById("progressText").textContent =
+    completed.size + " of 7 lessons completed (" + percent + "%)";
+}
+
+const questions = [
+  {
+    en:"What does OCE stand for?",
+    bn:"OCE-এর পূর্ণরূপ কী?",
+    options:[
+      ["Official Cost Estimate","অফিসিয়াল কস্ট এস্টিমেট"],
+      ["Online Contract Entry","অনলাইন কন্ট্রাক্ট এন্ট্রি"],
+      ["Official Contract Evaluation","অফিসিয়াল কন্ট্রাক্ট ইভ্যালুয়েশন"]
+    ],
+    answer:0,
+    explanation:"OCE means Official Cost Estimate."
+  },
+  {
+    en:"Which document contains procurement-specific information?",
+    bn:"কোন ডকুমেন্টে নির্দিষ্ট ক্রয়ের তথ্য থাকে?",
+    options:[
+      ["GCC","GCC"],
+      ["TDS","TDS"],
+      ["PCC","PCC"]
+    ],
+    answer:1,
+    explanation:"TDS means Tender Data Sheet."
+  },
+  {
+    en:"What should a good technical specification be?",
+    bn:"একটি ভালো Technical Specification কেমন হওয়া উচিত?",
+    options:[
+      ["Unclear and restrictive","অস্পষ্ট ও সীমাবদ্ধ"],
+      ["Brand-specific without justification","যথাযথ কারণ ছাড়া ব্র্যান্ড নির্দিষ্ট"],
+      ["Clear, measurable and non-discriminatory","স্পষ্ট, পরিমাপযোগ্য ও বৈষম্যহীন"]
+    ],
+    answer:2,
+    explanation:"Specifications should be clear, measurable and non-discriminatory."
+  },
+  {
+    en:"What does TEC stand for?",
+    bn:"TEC-এর পূর্ণরূপ কী?",
+    options:[
+      ["Tender Evaluation Committee","টেন্ডার ইভ্যালুয়েশন কমিটি"],
+      ["Technical Entry Certificate","টেকনিক্যাল এন্ট্রি সার্টিফিকেট"],
+      ["Tender Estimate Cost","টেন্ডার এস্টিমেট কস্ট"]
+    ],
+    answer:0,
+    explanation:"TEC means Tender Evaluation Committee."
+  },
+  {
+    en:"What should be checked before publishing a tender?",
+    bn:"টেন্ডার প্রকাশের আগে কী যাচাই করা উচিত?",
+    options:[
+      ["Only the title","শুধু শিরোনাম"],
+      ["Consistency of tender documents","টেন্ডার ডকুমেন্টের সামঞ্জস্য"],
+      ["Only the supplier name","শুধু সরবরাহকারীর নাম"]
+    ],
+    answer:1,
+    explanation:"All relevant tender documents should be checked for consistency."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+  answered = false;
+  let q = questions[current];
+  let lang = document.documentElement.lang || "en";
+  let box = document.getElementById("questionBox");
+
+  box.innerHTML = "<h3>Question " + (current+1) + " of " + questions.length + "</h3><p>" + q[lang] + "</p>";
+
+  q.options.forEach(function(option,index) {
+    let btn = document.createElement("button");
+    btn.textContent = option[lang];
+    btn.onclick = function() { checkAnswer(index); };
+    box.appendChild(btn);
+  });
+
+  document.getElementById("result").textContent = "";
+  document.getElementById("nextBtn").style.display = "none";
+}
+
+function checkAnswer(index) {
+  if(answered) return;
+  answered = true;
+  let q = questions[current];
+  let result = document.getElementById("result");
+  let lang = document.documentElement.lang || "en";
+
+  if(index === q.answer) {
+    score++;
+    result.textContent = lang==="bn" ? "সঠিক উত্তর! ✓ " + q.explanation : "Correct! ✓ " + q.explanation;
+  } else {
+    result.textContent = lang==="bn" ? "সঠিক উত্তর: " + q.options[q.answer][lang] : "Correct answer: " + q.options[q.answer][lang];
+  }
+
+  document.getElementById("nextBtn").style.display = "block";
+  document.getElementById("nextBtn").textContent =
+    current===questions.length-1 ? (lang==="bn"?"ফলাফল দেখুন":"Show Result") : (lang==="bn"?"পরবর্তী প্রশ্ন →":"Next Question →");
+}
+
+function nextQuestion() {
+  if(current < questions.length-1) {
+    current++;
+    renderQuestion();
+  } else {
+    let lang = document.documentElement.lang || "en";
+    document.getElementById("questionBox").innerHTML = "";
+    document.getElementById("result").textContent =
+      lang==="bn" ? "তোমার স্কোর: " + score + " / " + questions.length :
+      "Your Score: " + score + " / " + questions.length;
+    document.getElementById("nextBtn").style.display = "none";
+    let restart = document.createElement("button");
+    restart.className = "complete-btn";
+    restart.textContent = lang==="bn" ? "আবার পরীক্ষা দাও" : "Try Again";
+    restart.onclick = function() {
+      current=0; score=0; renderQuestion();
+    };
+    document.getElementById("questionBox").appendChild(restart);
+  }
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>
