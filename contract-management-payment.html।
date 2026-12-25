@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contract Management & Payment | e-GP Masterclass Bangladesh</title>
+<style>
+:root{
+--navy:#101d35;--navy2:#1c3153;--teal:#12b8a6;
+--gold:#f3bd54;--bg:#f3f6fa;--white:#fff;
+--text:#26354b;--muted:#68778d;--border:#e1e7ef
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:24px 6%;border-bottom:4px solid var(--teal)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:14px;color:#b9d0e7;letter-spacing:1px;font-weight:bold}
+header h1{font-size:clamp(25px,4vw,38px);margin:12px 0 5px}
+header p{color:#d2deeb;margin:0}
+.lang{background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:10px 16px;font-weight:bold;cursor:pointer}
+.container{max-width:1250px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:285px 1fr;gap:22px}
+.sidebar,.content{background:white;border:1px solid var(--border);border-radius:14px;box-shadow:0 5px 20px #182b4410}
+.sidebar{padding:20px;height:max-content;position:sticky;top:15px}
+.sidebar h3{margin:0 0 12px;color:var(--navy)}
+.lesson-link{display:block;text-decoration:none;color:var(--text);padding:10px 12px;border-radius:8px;margin:4px 0;font-size:14px;cursor:pointer}
+.lesson-link:hover,.lesson-link.active{background:#e8f8f6;color:#087f74;font-weight:bold}
+.progress-wrap{margin-top:20px;padding-top:15px;border-top:1px solid var(--border)}
+.progress-bg{height:9px;background:#e8edf3;border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--teal);transition:.3s}
+.small{font-size:12px;color:var(--muted)}
+.content{padding:clamp(20px,4vw,38px);min-height:650px}
+.tag{display:inline-block;background:#e8f8f6;color:#087f74;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+h2{color:var(--navy);font-size:27px;line-height:1.3}
+h3{color:var(--navy)}
+.lesson{display:none}
+.lesson.active{display:block}
+.lead{font-size:17px;color:#53647b}
+.info{background:#eef7ff;border-left:4px solid #3986c8;padding:14px 17px;border-radius:7px;margin:18px 0}
+.warning{background:#fff7e7;border-left:4px solid var(--gold);padding:14px 17px;border-radius:7px;margin:18px 0}
+ul{padding-left:23px}
+li{margin:7px 0}
+.key{background:#f3f6fa;border:1px solid var(--border);padding:15px;border-radius:9px;margin:12px 0}
+.btn-row{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{border:0;border-radius:8px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary{background:var(--teal);color:white}
+.secondary{background:#e9eef5;color:var(--navy)}
+.complete{background:var(--navy);color:white}
+.quiz{background:#f7f9fc;border:1px solid var(--border);padding:20px;border-radius:12px;margin-top:25px}
+.question{padding:14px 0;border-bottom:1px solid var(--border)}
+.question label{display:block;margin:7px 0;cursor:pointer}
+#result{font-weight:bold;margin-top:15px}
+a{color:#087f74}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 15px}
+@media(max-width:800px){
+.container{grid-template-columns:1fr}
+.sidebar{position:static}
+.content{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div class="brand">e-GP MASTERCLASS BANGLADESH</div>
+<button class="lang" onclick="toggleLanguage()">বাংলা / English</button>
+</div>
+<h1 data-en="Contract Management & Payment" data-bn="চুক্তি ব্যবস্থাপনা ও বিল পরিশোধ">Contract Management & Payment</h1>
+<p data-en="From delivery and inspection to invoice processing and final payment"
+data-bn="পণ্য সরবরাহ ও পরিদর্শন থেকে বিল প্রক্রিয়াকরণ এবং চূড়ান্ত পরিশোধ পর্যন্ত">From delivery and inspection to invoice processing and final payment</p>
+</header>
+
+<div class="container">
+<aside class="sidebar">
+<h3 data-en="Course Contents" data-bn="কোর্সের বিষয়বস্তু">Course Contents</h3>
+<a class="lesson-link active" onclick="showLesson(0)">01. Delivery & Supply</a>
+<a class="lesson-link" onclick="showLesson(1)">02. Inspection & Testing</a>
+<a class="lesson-link" onclick="showLesson(2)">03. Acceptance of Goods</a>
+<a class="lesson-link" onclick="showLesson(3)">04. Invoice & Bill Processing</a>
+<a class="lesson-link" onclick="showLesson(4)">05. VAT, Tax & Payment</a>
+<a class="lesson-link" onclick="showLesson(5)">06. Delay, LD & Warranty</a>
+<a class="lesson-link" onclick="showLesson(6)">07. Contract Completion</a>
+
+<div class="progress-wrap">
+<strong data-en="Learning Progress" data-bn="শেখার অগ্রগতি">Learning Progress</strong>
+<p class="small"><span id="doneCount">0</span>/7 <span data-en="lessons completed" data-bn="টি পাঠ সম্পন্ন">lessons completed</span></p>
+<div class="progress-bg"><div class="progress-bar" id="progress"></div></div>
+</div>
+<p style="margin-top:18px"><a href="index.html">← <span data-en="Back to Home" data-bn="হোম পেজে ফিরুন">Back to Home</span></a></p>
+</aside>
+
+<main class="content">
+
+<section class="lesson active">
+<span class="tag">LESSON 01</span>
+<h2 data-en="Delivery & Supply Management" data-bn="পণ্য সরবরাহ ব্যবস্থাপনা">Delivery & Supply Management</h2>
+<p class="lead" data-en="Proper delivery management ensures that goods are supplied in the correct quantity, quality, location and time as required by the contract."
+data-bn="সঠিক Delivery Management নিশ্চিত করে যে চুক্তি অনুযায়ী নির্ধারিত পরিমাণ, মান, স্থান ও সময়ে পণ্য সরবরাহ করা হচ্ছে।">Proper delivery management ensures that goods are supplied in the correct quantity, quality, location and time as required by the contract.</p>
+
+<h3 data-en="Before delivery" data-bn="সরবরাহের আগে">Before delivery</h3>
+<ul>
+<li data-en="Review the signed Contract Agreement." data-bn="স্বাক্ষরিত Contract Agreement পর্যালোচনা করুন।">Review the signed Contract Agreement.</li>
+<li data-en="Confirm delivery location and receiving authority." data-bn="সরবরাহের স্থান ও গ্রহণকারী কর্তৃপক্ষ নিশ্চিত করুন।">Confirm delivery location and receiving authority.</li>
+<li data-en="Check delivery schedule and contractual deadline." data-bn="Delivery Schedule ও চুক্তির শেষ সময়সীমা যাচাই করুন।">Check delivery schedule and contractual deadline.</li>
+<li data-en="Review specifications, quantities and packaging requirements." data-bn="Specification, পরিমাণ ও Packaging-এর শর্ত যাচাই করুন।">Review specifications, quantities and packaging requirements.</li>
+<li data-en="Coordinate with the Supplier and consignee." data-bn="Supplier ও Consignee-এর সঙ্গে সমন্বয় করুন।">Coordinate with the Supplier and consignee.</li>
+</ul>
+
+<h3 data-en="Documents commonly associated with delivery" data-bn="সরবরাহের সঙ্গে সংশ্লিষ্ট সাধারণ দলিল">Documents commonly associated with delivery</h3>
+<ul>
+<li>Delivery Challan</li>
+<li>Packing List</li>
+<li>Invoice</li>
+<li>Manufacturer's Certificate, where required</li>
+<li>Warranty Certificate, where required</li>
+<li>Batch and expiry information for medicines, where applicable</li>
+</ul>
+
+<div class="info"><strong data-en="Practical example" data-bn="বাস্তব উদাহরণ">Practical example</strong>
+<p data-en="For a medicine supply contract, the receiving team should compare the delivered generic name, strength, dosage form, quantity, batch number and expiry date against the contract requirements."
+data-bn="ওষুধ সরবরাহের ক্ষেত্রে গ্রহণকারী দলকে চুক্তির সঙ্গে সরবরাহকৃত Generic Name, Strength, Dosage Form, Quantity, Batch Number ও Expiry Date মিলিয়ে দেখতে হবে।">For a medicine supply contract, the receiving team should compare the delivered generic name, strength, dosage form, quantity, batch number and expiry date against the contract requirements.</p></div>
+</section>
+
+<section class="lesson">
+<span class="tag">LESSON 02</span>
+<h2 data-en="Inspection & Testing" data-bn="Inspection ও Testing">Inspection & Testing</h2>
+<p class="lead" data-en="Inspection is the process of checking whether delivered goods comply with the contractual requirements."
+data-bn="Inspection হলো সরবরাহকৃত পণ্য চুক্তির শর্ত পূরণ করছে কি না তা যাচাই করার প্রক্রিয়া।">Inspection is the process of checking whether delivered goods comply with the contractual requirements.</p>
+
+<h3 data-en="Key inspection activities" data-bn="প্রধান Inspection কার্যক্রম">Key inspection activities</h3>
+<ul>
+<li data-en="Verify item description and specifications." data-bn="পণ্যের বিবরণ ও Specification যাচাই করুন।">Verify item description and specifications.</li>
+<li data-en="Check delivered quantity against the contract." data-bn="চুক্তির সঙ্গে সরবরাহকৃত পরিমাণ মিলিয়ে দেখুন।">Check delivered quantity against the contract.</li>
+<li data-en="Inspect packaging and physical condition." data-bn="Packaging ও পণ্যের বাহ্যিক অবস্থা পরীক্ষা করুন।">Inspect packaging and physical condition.</li>
+<li data-en="Perform functional or laboratory tests where applicable." data-bn="প্রযোজ্য ক্ষেত্রে Functional বা Laboratory Test করুন।">Perform functional or laboratory tests where applicable.</li>
+<li data-en="Check certificates, labels and warranty documents." data-bn="Certificate, Label ও Warranty Document যাচাই করুন।">Check certificates, labels and warranty documents.</li>
+<li data-en="Record any shortage, damage or non-conformity." data-bn="কোনো ঘাটতি, ক্ষতি বা Non-conformity থাকলে নথিভুক্ত করুন।">Record any shortage, damage or non-conformity.</li>
+</ul>
+
+<h3 data-en="Inspection report should record" data-bn="Inspection Report-এ যা থাকবে">Inspection report should record</h3>
+<div class="key">
+<ul>
+<li>Contract / Tender ID</li>
+<li>Supplier's name</li>
+<li>Delivery date and location</li>
+<li>Item description and quantity</li>
+<li>Inspection findings</li>
+<li>Test results, if applicable</li>
+<li>Shortage or defect details</li>
+<li>Recommendation of the inspection team</li>
+</ul>
+</div>
+
+<div class="warning" data-en="Do not certify goods as compliant without appropriate inspection and supporting records."
+data-bn="যথাযথ Inspection ও সহায়ক নথি ছাড়া পণ্যকে চুক্তির শর্তানুযায়ী বলে প্রত্যয়ন করবেন না।">Do not certify goods as compliant without appropriate inspection and supporting records.</div>
+</section>
+
+<section class="lesson">
+<span class="tag">LESSON 03</span>
+<h2 data-en="Acceptance of Goods" data-bn="পণ্য গ্রহণ ও Acceptance">Acceptance of Goods</h2>
+<p class="lead" data-en="Acceptance should be based on satisfactory verification and compliance with the contract."
+data-bn="সন্তোষজনক যাচাই এবং চুক্তির শর্তপূরণের ভিত্তিতেই পণ্য গ্রহণ করা উচিত।">Acceptance should be based on satisfactory verification and compliance with the contract.</p>
+
+<h3 data-en="Three possible inspection outcomes" data-bn="Inspection-এর তিনটি সম্ভাব্য ফলাফল">Three possible inspection outcomes</h3>
+<div class="key">
+<h3>1. Accepted</h3>
+<p data-en="Goods comply with the contractual requirements and may be accepted in accordance with the contract."
+data-bn="পণ্য চুক্তির শর্ত পূরণ করলে চুক্তি অনুযায়ী গ্রহণ করা যেতে পারে।">Goods comply with the contractual requirements and may be accepted in accordance with the contract.</p>
+</div>
+<div class="key">
+<h3>2. Partially Accepted</h3>
+<p data-en="Where only part of the delivery is compliant, document the accepted and non-compliant quantities separately and follow the contract."
+data-bn="সরবরাহের একটি অংশ শর্ত পূরণ করলে গ্রহণযোগ্য ও অগ্রহণযোগ্য পরিমাণ আলাদাভাবে নথিভুক্ত করে চুক্তি অনুসরণ করতে হবে।">Where only part of the delivery is compliant, document the accepted and non-compliant quantities separately and follow the contract.</p>
+</div>
+<div class="key">
+<h3>3. Rejected / Not Accepted</h3>
+<p data-en="Non-compliant goods should be documented and handled through the applicable contractual procedure."
+data-bn="শর্ত পূরণ না করা পণ্য নথিভুক্ত করে প্রযোজ্য চুক্তিগত প্রক্রিয়া অনুসরণ করতে হবে।">Non-compliant goods should be documented and handled through the applicable contractual procedure.</p>
+</div>
+
+<h3 data-en="Acceptance documentation" data-bn="Acceptance-এর নথিপত্র">Acceptance documentation</h3>
+<ul>
+<li>Inspection Report</li>
+<li>Goods Received Note (GRN), where used</li>
+<li>Acceptance Certificate, where required</li>
+<li>Delivery Challan</li>
+<li>Supporting test reports and certificates</li>
+</ul>
+
+<div class="info" data-en="Acceptance documentation is important evidence for subsequent invoice verification and payment processing."
+data-bn="পরবর্তী Invoice যাচাই ও বিল পরিশোধের ক্ষেত্রে Acceptance-এর নথিপত্র গুরুত্বপূর্ণ প্রমাণ হিসেবে কাজ করে।">Acceptance documentation is important evidence for subsequent invoice verification and payment processing.</div>
+</section>
+
+<section class="lesson">
+<span class="tag">LESSON 04</span>
+<h2 data-en="Invoice & Bill Processing" data-bn="Invoice ও বিল প্রক্রিয়াকরণ">Invoice & Bill Processing</h2>
+<p class="lead" data-en="A payment claim should be checked against the contract, delivery records and acceptance documents before processing."
+data-bn="বিল প্রক্রিয়াকরণের আগে Contract, Delivery Record এবং Acceptance Document-এর সঙ্গে Payment Claim যাচাই করতে হবে।">A payment claim should be checked against the contract, delivery records and acceptance documents before processing.</p>
+
+<h3 data-en="Documents to verify" data-bn="যেসব নথি যাচাই করতে হবে">Documents to verify</h3>
+<ul>
+<li>Supplier's Invoice</li>
+<li>Delivery Challan</li>
+<li>Inspection Report</li>
+<li>Goods Received Note / Acceptance Certificate, where applicable</li>
+<li>Contract Agreement and Price Schedule</li>
+<li>Warranty Certificate, where applicable</li>
+<li>Tax and VAT related documents, as required</li>
+</ul>
+
+<h3 data-en="Invoice verification checklist" data-bn="Invoice যাচাই চেকলিস্ট">Invoice verification checklist</h3>
+<div class="key">
+<ul>
+<li data-en="Supplier's legal name is correct." data-bn="Supplier-এর আইনগত নাম সঠিক।">Supplier's legal name is correct.</li>
+<li data-en="Invoice number and date are recorded." data-bn="Invoice Number ও Date নথিভুক্ত।">Invoice number and date are recorded.</li>
+<li data-en="Item description matches the contract." data-bn="Item Description চুক্তির সঙ্গে মিলে।">Item description matches the contract.</li>
+<li data-en="Accepted quantity is correctly stated." data-bn="গ্রহণকৃত Quantity সঠিকভাবে উল্লেখ রয়েছে।">Accepted quantity is correctly stated.</li>
+<li data-en="Unit price and total amount are correct." data-bn="Unit Price ও Total Amount সঠিক।">Unit price and total amount are correct.</li>
+<li data-en="Applicable deductions and adjustments are verified." data-bn="প্রযোজ্য কর্তন ও সমন্বয় যাচাই করা হয়েছে।">Applicable deductions and adjustments are verified.</li>
+<li data-en="Supporting documents are attached." data-bn="সহায়ক নথি সংযুক্ত রয়েছে।">Supporting documents are attached.</li>
+</ul>
+</div>
+
+<div class="warning" data-en="Never process a payment claim solely on the basis of an invoice. Verify delivery, acceptance and contractual entitlement."
+data-bn="শুধুমাত্র Invoice-এর ভিত্তিতে বিল প্রক্রিয়া করবেন না। Delivery, Acceptance এবং চুক্তিগত প্রাপ্যতা যাচাই করুন।">Never process a payment claim solely on the basis of an invoice. Verify delivery, acceptance and contractual entitlement.</div>
+</section>
+
+<section class="lesson">
+<span class="tag">LESSON 05</span>
+<h2 data-en="VAT, Tax & Payment" data-bn="VAT, Tax ও Payment">VAT, Tax & Payment</h2>
+<p class="lead" data-en="Payment must be processed in accordance with the contract, applicable tax and VAT laws, government instructions and financial procedures."
+data-bn="চুক্তি, প্রযোজ্য VAT ও Tax আইন, সরকারি নির্দেশনা এবং আর্থিক বিধি অনুযায়ী বিল পরিশোধ করতে হবে।">Payment must be processed in accordance with the contract, applicable tax and VAT laws, government instructions and financial procedures.</p>
+
+<h3 data-en="Important payment considerations" data-bn="Payment-এর গুরুত্বপূর্ণ বিষয়">Important payment considerations</h3>
+<ul>
+<li data-en="Confirm that the payment milestone or contractual condition has been fulfilled." data-bn="Payment Milestone বা চুক্তির শর্ত পূরণ হয়েছে কি না নিশ্চিত করুন।">Confirm that the payment milestone or contractual condition has been fulfilled.</li>
+<li data-en="Verify the accepted quantity and applicable contract price." data-bn="গ্রহণকৃত পরিমাণ ও প্রযোজ্য চুক্তিমূল্য যাচাই করুন।">Verify the accepted quantity and applicable contract price.</li>
+<li data-en="Determine applicable VAT and tax deductions under current law." data-bn="বর্তমান আইন অনুযায়ী প্রযোজ্য VAT ও Tax কর্তন নির্ধারণ করুন।">Determine applicable VAT and tax deductions under current law.</li>
+<li data-en="Check previous payments and outstanding balances." data-bn="পূর্ববর্তী Payment ও বকেয়া Balance যাচাই করুন।">Check previous payments and outstanding balances.</li>
+<li data-en="Obtain required financial and administrative approvals." data-bn="প্রয়োজনীয় আর্থিক ও প্রশাসনিক অনুমোদন গ্রহণ করুন।">Obtain required financial and administrative approvals.</li>
+<li data-en="Maintain payment vouchers and supporting records." data-bn="Payment Voucher ও সহায়ক নথি সংরক্ষণ করুন।">Maintain payment vouchers and supporting records.</li>
+</ul>
+
+<h3 data-en="Illustrative bill calculation" data-bn="বিল হিসাবের উদাহরণ">Illustrative bill calculation</h3>
+<div class="key">
+<p>Accepted goods value: Tk 100,000</p>
+<p>Less: Applicable deductions: Tk 5,000</p>
+<hr>
+<strong>Illustrative net payable: Tk 95,000</strong>
+<p class="small" data-en="This is only a simplified example. Actual VAT, tax and other deductions depend on applicable laws, rates, contract conditions and the nature of supply."
+data-bn="এটি শুধুমাত্র একটি সহজ উদাহরণ। প্রকৃত VAT, Tax ও অন্যান্য কর্তন নির্ভর করবে প্রযোজ্য আইন, হার, চুক্তির শর্ত এবং সরবরাহের ধরনের ওপর।">This is only a simplified example. Actual VAT, tax and other deductions depend on applicable laws, rates, contract conditions and the nature of supply.</p>
+</div>
+
+<div class="info" data-en="Always use the current applicable NBR instructions and government financial rules. Do not assume a fixed VAT or tax rate."
+data-bn="সর্বদা NBR-এর বর্তমান নির্দেশনা ও সরকারি আর্থিক বিধি অনুসরণ করুন। নির্দিষ্ট VAT বা Tax Rate স্থির ধরে নেবেন না।">Always use the current applicable NBR instructions and government financial rules. Do not assume a fixed VAT or tax rate.</div>
+</section>
+
+<section class="lesson">
+<span class="tag">LESSON 06</span>
+<h2 data-en="Delay, Liquidated Damages & Warranty" data-bn="বিলম্ব, Liquidated Damages ও Warranty">Delay, Liquidated Damages & Warranty</h2>
+
+<h3 data-en="Delay in delivery" data-bn="সরবরাহে বিলম্ব">Delay in delivery</h3>
+<p data-en="When delivery is delayed, the PE should review the contract, record the actual facts and determine the appropriate contractual action."
+data-bn="সরবরাহে বিলম্ব হলে PE-কে চুক্তি পর্যালোচনা, প্রকৃত ঘটনা নথিভুক্ত এবং উপযুক্ত চুক্তিগত ব্যবস্থা নির্ধারণ করতে হবে।">When delivery is delayed, the PE should review the contract, record the actual facts and determine the appropriate contractual action.</p>
+
+<h3 data-en="Liquidated Damages (LD)" data-bn="Liquidated Damages (LD)">Liquidated Damages (LD)</h3>
+<p data-en="LD is a contractual remedy for delay or other specified events, where provided in the contract. Its rate, calculation basis and maximum limit must be taken from the applicable contract."
+data-bn="চুক্তিতে উল্লেখ থাকলে বিলম্ব বা নির্দিষ্ট ঘটনার জন্য LD একটি চুক্তিগত প্রতিকার। এর হার, হিসাবের ভিত্তি এবং সর্বোচ্চ সীমা সংশ্লিষ্ট চুক্তি থেকে নিতে হবে।">LD is a contractual remedy for delay or other specified events, where provided in the contract. Its rate, calculation basis and maximum limit must be taken from the applicable contract.</p>
+
+<div class="key">
+<strong data-en="Illustrative example only" data-bn="শুধুমাত্র উদাহরণ">Illustrative example only</strong>
+<p>Contract value = Tk 500,000</p>
+<p>Assumed LD rate = 0.1% per day</p>
+<p>Assumed delay = 5 days</p>
+<p>Daily LD = Tk 500</p>
+<p><strong>Total illustrative LD = Tk 2,500</strong></p>
+<p class="small" data-en="Actual calculation must follow the exact contract wording, applicable cap, calculation base and approved procedure."
+data-bn="প্রকৃত হিসাবের ক্ষেত্রে চুক্তির সঠিক ভাষা, সর্বোচ্চ সীমা, হিসাবের ভিত্তি ও অনুমোদিত পদ্ধতি অনুসরণ করতে হবে।">Actual calculation must follow the exact contract wording, applicable cap, calculation base and approved procedure.</p>
+</div>
+
+<h3 data-en="Warranty management" data-bn="Warranty ব্যবস্থাপনা">Warranty management</h3>
+<ul>
+<li data-en="Record the warranty commencement and expiry dates." data-bn="Warranty শুরু ও শেষ হওয়ার তারিখ নথিভুক্ত করুন।">Record the warranty commencement and expiry dates.</li>
+<li data-en="Keep the warranty certificate and supplier contact details." data-bn="Warranty Certificate ও Supplier-এর যোগাযোগের তথ্য সংরক্ষণ করুন।">Keep the warranty certificate and supplier contact details.</li>
+<li data-en="Document defects and notify the Supplier in writing." data-bn="ত্রুটি নথিভুক্ত করে Supplier-কে লিখিতভাবে জানান।">Document defects and notify the Supplier in writing.</li>
+<li data-en="Monitor repair or replacement within the contractual period." data-bn="চুক্তির সময়সীমার মধ্যে Repair বা Replacement পর্যবেক্ষণ করুন।">Monitor repair or replacement within the contractual period.</li>
+<li data-en="Retain evidence of corrective action." data-bn="সংশোধনমূলক ব্যবস্থার প্রমাণ সংরক্ষণ করুন।">Retain evidence of corrective action.</li>
+</ul>
+
+<div class="warning" data-en="Do not impose LD, reject a delivery or make a deduction without checking the contract and following the required procedure."
+data-bn="চুক্তি যাচাই ও প্রয়োজনীয় প্রক্রিয়া অনুসরণ ছাড়া LD আরোপ, সরবরাহ প্রত্যাখ্যান বা অর্থ কর্তন করবেন না।">Do not impose LD, reject a delivery or make a deduction without checking the contract and following the required procedure.</div>
+</section>
+
+<section class="lesson">
+<span class="tag">LESSON 07</span>
+<h2 data-en="Contract Completion & Final Checklist" data-bn="চুক্তি সমাপ্তি ও চূড়ান্ত চেকলিস্ট">Contract Completion & Final Checklist</h2>
+
+<h3 data-en="Before closing a contract" data-bn="চুক্তি সমাপ্তির আগে">Before closing a contract</h3>
+<ul>
+<li data-en="Confirm all contractual goods or services have been delivered." data-bn="চুক্তি অনুযায়ী সব পণ্য বা সেবা সরবরাহ সম্পন্ন হয়েছে কি না নিশ্চিত করুন।">Confirm all contractual goods or services have been delivered.</li>
+<li data-en="Verify inspection and acceptance records." data-bn="Inspection ও Acceptance-এর নথি যাচাই করুন।">Verify inspection and acceptance records.</li>
+<li data-en="Check whether all invoices and payments have been processed." data-bn="সব Invoice ও Payment প্রক্রিয়া সম্পন্ন হয়েছে কি না যাচাই করুন।">Check whether all invoices and payments have been processed.</li>
+<li data-en="Resolve outstanding claims, shortages and defects." data-bn="বকেয়া দাবি, ঘাটতি ও ত্রুটি নিষ্পত্তি করুন।">Resolve outstanding claims, shortages and defects.</li>
+<li data-en="Check warranty and Performance Security obligations." data-bn="Warranty ও Performance Security-এর দায়িত্ব যাচাই করুন।">Check warranty and Performance Security obligations.</li>
+<li data-en="Complete the required contract closure documentation." data-bn="প্রয়োজনীয় Contract Closure Document সম্পন্ন করুন।">Complete the required contract closure documentation.</li>
+</ul>
+
+<h3 data-en="Final contract file checklist" data-bn="চূড়ান্ত Contract File চেকলিস্ট">Final contract file checklist</h3>
+<div class="key">
+<label><input type="checkbox"> <span data-en="Signed Contract Agreement" data-bn="স্বাক্ষরিত Contract Agreement">Signed Contract Agreement</span></label><br>
+<label><input type="checkbox"> <span data-en="Performance Security records" data-bn="Performance Security-এর নথি">Performance Security records</span></label><br>
+<label><input type="checkbox"> <span data-en="Delivery Challan and Invoice" data-bn="Delivery Challan ও Invoice">Delivery Challan and Invoice</span></label><br>
+<label><input type="checkbox"> <span data-en="Inspection and Acceptance Report" data-bn="Inspection ও Acceptance Report">Inspection and Acceptance Report</span></label><br>
+<label><input type="checkbox"> <span data-en="Payment and deduction records" data-bn="Payment ও Deduction-এর নথি">Payment and deduction records</span></label><br>
+<label><input type="checkbox"> <span data-en="Warranty and defect records" data-bn="Warranty ও Defect-এর নথি">Warranty and defect records</span></label><br>
+<label><input type="checkbox"> <span data-en="Final correspondence and closure records" data-bn="চূড়ান্ত পত্র যোগাযোগ ও Closure Record">Final correspondence and closure records</span></label>
+</div>
+
+<div class="info">
+<strong data-en="Congratulations!" data-bn="অভিনন্দন!">Congratulations!</strong>
+<p data-en="You have reached the final lesson of the e-GP Masterclass course series. You should now understand the broad process from procurement planning to contract implementation, delivery, inspection and payment."
+data-bn="আপনি e-GP Masterclass-এর শেষ পাঠে পৌঁছেছেন। এখন Procurement Planning থেকে শুরু করে Contract Implementation, Delivery, Inspection এবং Payment পর্যন্ত সামগ্রিক প্রক্রিয়া সম্পর্কে আপনার ধারণা থাকার কথা।">You have reached the final lesson of the e-GP Masterclass course series. You should now understand the broad process from procurement planning to contract implementation, delivery, inspection and payment.</p>
+</div>
+
+<div class="quiz">
+<h3 data-en="Final Knowledge Test" data-bn="চূড়ান্ত জ্ঞান যাচাই">Final Knowledge Test</h3>
+
+<div class="question">
+<strong>1. <span data-en="What should be checked during delivery?" data-bn="সরবরাহের সময় কী যাচাই করতে হবে?">What should be checked during delivery?</span></strong>
+<label><input type="radio" name="q1" value="a"> Quantity and specifications</label>
+<label><input type="radio" name="q1" value="b"> Only the vehicle number</label>
+<label><input type="radio" name="q1" value="c"> Only the supplier's phone number</label>
+</div>
+
+<div class="question">
+<strong>2. <span data-en="What is the purpose of an Inspection Report?" data-bn="Inspection Report-এর উদ্দেশ্য কী?">What is the purpose of an Inspection Report?</span></strong>
+<label><input type="radio" name="q2" value="a"> To advertise the supplier</label>
+<label><input type="radio" name="q2" value="b"> To document inspection findings</label>
+<label><input type="radio" name="q2" value="c"> To replace the contract</label>
+</div>
+
+<div class="question">
+<strong>3. <span data-en="What should support payment processing?" data-bn="Payment Processing-এর ভিত্তি কী হওয়া উচিত?">What should support payment processing?</span></strong>
+<label><input type="radio" name="q3" value="a"> Only a verbal request</label>
+<label><input type="radio" name="q3" value="b"> Only an email</label>
+<label><input type="radio" name="q3" value="c"> Contract, invoice and acceptance records</label>
+</div>
+
+<div class="question">
+<strong>4. <span data-en="What determines the applicable LD rate?" data-bn="প্রযোজ্য LD Rate কী দ্বারা নির্ধারিত হয়?">What determines the applicable LD rate?</span></strong>
+<label><input type="radio" name="q4" value="a"> The contract provisions</label>
+<label><input type="radio" name="q4" value="b"> The supplier's preference</label>
+<label><input type="radio" name="q4" value="c"> An informal discussion</label>
+</div>
+
+<div class="question">
+<strong>5. <span data-en="What should be done before contract closure?" data-bn="চুক্তি সমাপ্তির আগে কী করা উচিত?">What should be done before contract closure?</span></strong>
+<label><input type="radio" name="q5" value="a"> Ignore outstanding defects</label>
+<label><input type="radio" name="q5" value="b"> Verify completion and outstanding obligations</label>
+<label><input type="radio" name="q5" value="c"> Delete contract records</label>
+</div>
+
+<button class="btn primary" onclick="checkQuiz()" data-en="Submit Answers" data-bn="উত্তর জমা দিন">Submit Answers</button>
+<div id="result"></div>
+</div>
+</section>
+
+<div class="btn-row">
+<button class="btn secondary" onclick="previousLesson()" data-en="← Previous" data-bn="← আগের পাঠ">← Previous</button>
+<button class="btn complete" onclick="markComplete()" data-en="✓ Mark as Complete" data-bn="✓ পাঠ সম্পন্ন করুন">✓ Mark as Complete</button>
+<button class="btn primary" onclick="nextLesson()" data-en="Next →" data-bn="পরবর্তী →">Next →</button>
+</div>
+</main>
+</div>
+
+<footer>
+<p>e-GP Masterclass Bangladesh | Independent Educational Initiative</p>
+<p data-en="This is an independent learning resource and is not an official government website. Always follow the latest applicable laws, rules, BPPA standard documents and official instructions."
+data-bn="এটি একটি স্বাধীন শিক্ষামূলক উদ্যোগ; কোনো সরকারি ওয়েবসাইট নয়। সর্বদা সর্বশেষ প্রযোজ্য আইন, বিধিমালা, BPPA Standard Document এবং সরকারি নির্দেশনা অনুসরণ করুন।">This is an independent learning resource and is not an official government website. Always follow the latest applicable laws, rules, BPPA standard documents and official instructions.</p>
+<p><a href="https://www.eprocure.gov.bd/" target="_blank">Bangladesh e-GP</a> |
+<a href="https://www.bppa.gov.bd/" target="_blank">BPPA</a> |
+<a href="https://nbr.gov.bd/" target="_blank">NBR</a></p>
+</footer>
+
+<script>
+let current=0;
+let completed=new Set();
+let language="en";
+
+const lessons=document.querySelectorAll(".lesson");
+const links=document.querySelectorAll(".lesson-link");
+
+function showLesson(index){
+ if(index<0||index>=lessons.length)return;
+ current=index;
+ lessons.forEach((item,i)=>item.classList.toggle("active",i===index));
+ links.forEach((item,i)=>item.classList.toggle("active",i===index));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function nextLesson(){
+ if(current<lessons.length-1)showLesson(current+1);
+}
+function previousLesson(){
+ if(current>0)showLesson(current-1);
+}
+function markComplete(){
+ completed.add(current);
+ document.getElementById("doneCount").textContent=completed.size;
+ document.getElementById("progress").style.width=(completed.size/7*100)+"%";
+ document.querySelector(".btn.complete").textContent=
+ language==="en"?"✓ Completed":"✓ সম্পন্ন হয়েছে";
+}
+function toggleLanguage(){
+ language=language==="en"?"bn":"en";
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=el.getAttribute("data-"+language);
+ });
+ document.documentElement.lang=language;
+ document.querySelector(".btn.complete").textContent=
+ completed.has(current)
+ ?(language==="en"?"✓ Completed":"✓ সম্পন্ন হয়েছে")
+ :(language==="en"?"✓ Mark as Complete":"✓ পাঠ সম্পন্ন করুন");
+}
+function checkQuiz(){
+ const answers={q1:"a",q2:"b",q3:"c",q4:"a",q5:"b"};
+ let score=0;
+ for(let q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected&&selected.value===answers[q])score++;
+ }
+ document.getElementById("result").textContent=
+ language==="en"
+ ?"Your Score: "+score+"/5 — "+(score>=4?"Excellent work!":score>=3?"Good effort! Review the lessons once more.":"Please review the lessons and try again.")
+ :"আপনার স্কোর: "+score+"/৫ — "+(score>=4?"চমৎকার!":score>=3?"ভালো চেষ্টা! পাঠগুলো আরেকবার পড়ুন।":"পাঠগুলো আবার পড়ুন এবং পুনরায় চেষ্টা করুন।");
+}
+</script>
+</body>
+</html>
