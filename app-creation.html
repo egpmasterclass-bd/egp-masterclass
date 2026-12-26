@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APP Creation | e-GP Masterclass BCG</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#edf3f9;color:#18324b}
+header{background:#06345f;color:white;padding:18px 25px}
+header h1{margin:0;font-size:24px}
+header p{margin:8px 0 0;color:#cde5f5}
+nav{background:#087b91;padding:12px 20px}
+nav a{color:white;text-decoration:none;font-weight:bold}
+main{max-width:1250px;margin:auto;padding:25px}
+.hero{background:linear-gradient(120deg,#06345f,#079ca5);padding:25px;border-radius:14px;color:white}
+.hero h2{margin-top:0}
+.hero p{line-height:1.7}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.step{background:white;padding:12px 17px;border-radius:8px;border:1px solid #dbe5ef;font-weight:bold;color:#07518a}
+.step.active{background:#079ca5;color:white}
+.card{background:white;padding:22px;border-radius:13px;margin:20px 0;border:1px solid #dce7f0;box-shadow:0 4px 14px #1231}
+.card h2{color:#07518a;margin-top:0}
+.card h3{color:#087d91}
+img{max-width:100%;height:auto;border:1px solid #ccd6e0;border-radius:8px}
+.caption{color:#65788a;font-size:13px;margin-top:8px}
+.instruction{background:#e5f5ff;padding:15px;border-left:5px solid #0789b5;border-radius:7px;line-height:1.7;margin:15px 0}
+.warning{background:#fff4d7;padding:15px;border-left:5px solid #e5a300;border-radius:7px;line-height:1.7;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #dce5ee;padding:12px;text-align:left}
+th{background:#07518a;color:white}
+tr:nth-child(even){background:#f5f9fc}
+ul{line-height:1.9}
+.field{background:#f5f9fc;border:1px solid #dbe5ef;padding:13px;border-radius:7px;margin:10px 0}
+.field b{color:#07518a}
+footer{background:#06345f;color:#d5e8f5;padding:20px;text-align:center}
+button{background:#087d91;color:white;padding:12px 20px;border:0;border-radius:7px;cursor:pointer;font-weight:bold}
+button:hover{background:#065c70}
+@media(max-width:650px){main{padding:13px}.card{padding:15px}.steps{display:block}.step{margin-bottom:8px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>e-GP Masterclass Bangladesh</h1>
+<p>Bangladesh Coast Guard | Practical e-GP Training</p>
+</header>
+
+<nav>
+<a href="index.html">← Back to Home Dashboard</a>
+</nav>
+
+<main>
+
+<div class="hero">
+<h2>APP Creation in e-GP System</h2>
+<p>
+Annual Procurement Plan (APP) তৈরির সম্পূর্ণ Practical Guide।
+Original e-GP screen, field-by-field instructions এবং Package Details ও Package Dates তৈরির পদ্ধতি।
+</p>
+</div>
+
+<div class="steps">
+<div class="step active">01 Create APP</div>
+<div class="step">02 Add Package Details</div>
+<div class="step">03 Add Package Dates</div>
+<div class="step">04 Submit APP</div>
+<div class="step">05 Approval & Publish</div>
+</div>
+
+<div class="card">
+<h2>Step 01 — Create APP</h2>
+<h3>Original e-GP System Screen</h3>
+
+<img src="app-create-step1.webp" alt="Original e-GP Create APP screen">
+
+<p class="caption">
+Original e-GP portal screenshot provided for training purposes.
+</p>
+
+<div class="instruction">
+<b>কীভাবে এই screen-এ যাবেন:</b><br>
+1. e-GP Portal-এ Login করুন।<br>
+2. Login করার পর My Dashboard-এ যান।<br>
+3. উপরের menu থেকে APP tab-এ click করুন।<br>
+4. Create APP option নির্বাচন করুন।<br>
+5. Create APP form-এ প্রয়োজনীয় তথ্য পূরণ করুন।
+</div>
+
+<h3>Fields to Fill</h3>
+
+<div class="field">
+<b>Budget Type *</b><br>
+Select: Revenue Budget<br>
+<small>Revenue allocation-এর অধীনে APP তৈরি করলে Revenue নির্বাচন করুন।</small>
+</div>
+
+<div class="field">
+<b>Financial Year *</b><br>
+উদাহরণ: 2026-2027<br>
+<small>যে Financial Year-এর জন্য procurement plan তৈরি হচ্ছে, সেই বছর নির্বাচন করুন।</small>
+</div>
+
+<div class="field">
+<b>Is Advance Procurement? *</b><br>
+Select: No<br>
+<small>Advance Procurement হলে প্রকৃত procurement plan অনুযায়ী Yes/No নির্বাচন করবেন।</small>
+</div>
+
+<div class="field">
+<b>Select Project</b><br>
+Revenue Budget-এর ক্ষেত্রে system-এর option অনুযায়ী নির্বাচন করুন। Project field-এর availability budget type অনুযায়ী পরিবর্তিত হতে পারে।
+</div>
+
+<div class="field">
+<b>PE / Project Office</b><br>
+System-generated Procuring Entity office information।
+</div>
+
+<div class="field">
+<b>PE</b><br>
+Login করা Procuring Entity User-এর নাম system-এ প্রদর্শিত হবে।
+</div>
+
+<div class="field">
+<b>APP Code *</b><br>
+Example: BCG-GR-01<br>
+<small>নিজস্ব procurement tracking code দিন। এটি একটি sample code।</small>
+</div>
+
+<div class="warning">
+⚠️ Mandatory (*) fields পূরণ করে তথ্য যাচাই করুন। তারপর Next button-এ click করুন।
+</div>
+</div>
+
+<div class="card">
+<h2>Step 02 — Add Package Details</h2>
+
+<div class="instruction">
+Create APP form-এর Next button-এ click করলে Add Package Details screen আসবে।
+এখানে Procurement Nature, Package No, Description, Lot information এবং procurement-related fields পূরণ করতে হবে।
+</div>
+
+<h3>Package Information</h3>
+
+<table>
+<tr><th>Field</th><th> কী নির্বাচন / লিখবেন</th></tr>
+<tr><td>Procurement Nature *</td><td>Goods / Works / Services</td></tr>
+<tr><td>Type of Emergency</td><td>Normal / Urgent / National Disaster — applicable option</td></tr>
+<tr><td>Package No. *</td><td>উদাহরণ: BCG-GR-01</td></tr>
+<tr><td>Package Description *</td><td>Package-এর procurement scope সংক্ষেপে ও স্পষ্টভাবে লিখুন</td></tr>
+</table>
+
+<h3>Lot Details</h3>
+
+<table>
+<tr>
+<th>Field</th>
+<th>কী লিখবেন</th>
+</tr>
+<tr><td>Lot No. *</td><td>1</td></tr>
+<tr><td>Lot Description *</td><td>Procurement item / group description</td></tr>
+<tr><td>Quantity *</td><td>যেমন: 1</td></tr>
+<tr><td>Unit *</td><td>Lot অনুযায়ী Package / Nos. / Set ইত্যাদি</td></tr>
+<tr><td>Estimated Cost (BDT) *</td><td>Official Cost Estimate অনুযায়ী Lot-এর মূল্য</td></tr>
+</table>
+
+<div class="instruction">
+একাধিক Lot থাকলে প্রতিটি Lot-এর Description, Quantity, Unit ও Estimated Cost আলাদাভাবে পূরণ করুন। System সাধারণত Lot-এর Estimated Cost থেকে Package Estimated Cost প্রদর্শন করে।
+</div>
+
+<h3>Other Procurement Fields</h3>
+
+<table>
+<tr><th>Field</th><th>সাধারণ e-GP option / নির্দেশনা</th></tr>
+<tr><td>Category *</td><td>Select Categories থেকে procurement-এর উপযুক্ত category নির্বাচন করুন</td></tr>
+<tr><td>Approving Authority *</td><td>Applicable approving authority নির্বাচন করুন</td></tr>
+<tr><td>PQ Requires *</td><td>Pre-Qualification প্রয়োজন হলে Yes, অন্যথায় No</td></tr>
+<tr><td>Procurement Type *</td><td>NCT / ICT — applicable option</td></tr>
+<tr><td>Procurement Method *</td><td>Applicable method, যেমন Open Tendering Method</td></tr>
+<tr><td>Source of Fund</td><td>Government / applicable funding source</td></tr>
+</table>
+
+<div class="warning">
+⚠️ এই field ও option-গুলো Procuring Entity User Manual-এর ভিত্তিতে দেওয়া। বর্তমান live portal-এর dropdown, budget rules এবং procurement category অনুযায়ী নির্বাচন নিশ্চিত করবেন।
+</div>
+
+</div>
+
+<div class="card">
+<h2>Step 03 — Add Package Dates</h2>
+
+<p>
+Package Details সম্পন্ন করে Next button-এ click করলে Add Package Dates screen-এ যেতে হবে।
+</p>
+
+<h3>সাধারণত যে dates প্রয়োজন হয়</h3>
+
+<ul>
+<li>APP / Procurement Plan Publication Date</li>
+<li>Tender / Proposal Publication Date</li>
+<li>Tender / Proposal Closing Date</li>
+<li>Tender / Proposal Opening Date</li>
+<li>Contract Signing Date</li>
+<li>Contract Completion Date</li>
+</ul>
+
+<div class="instruction">
+প্রকৃত procurement schedule, applicable rules এবং system-এর date fields অনুসারে তারিখ বসাবেন। Closing ও Opening-এর সময় এবং ছুটির দিন সংক্রান্ত নিয়ম যাচাই করবেন।
+</div>
+</div>
+
+<div class="card">
+<h2>Step 04 — Submit APP</h2>
+
+<ul>
+<li>APP Basic Information যাচাই করুন।</li>
+<li>Package ও Lot information যাচাই করুন।</li>
+<li>Estimated Cost OCE-এর সঙ্গে মিলিয়ে নিন।</li>
+<li>Procurement Category ও Method যাচাই করুন।</li>
+<li>Dates এবং financial year পুনরায় যাচাই করুন।</li>
+<li>System-এর Submit / Save button ব্যবহার করে workflow-এ পাঠান।</li>
+</ul>
+
+<div class="warning">
+Submit করার আগে সব তথ্য যাচাই করুন। ভুল APP Code, Package No, Cost অথবা dates সংশোধন করতে পরবর্তী workflow-এ সমস্যা হতে পারে।
+</div>
+</div>
+
+<div class="card">
+<h2>Step 05 — Approval & Publication</h2>
+
+<h3>Approval Workflow</h3>
+<p>
+APP submit করার পর authorized approving authority-এর workflow-তে approval task যেতে পারে। Approver login করে pending task process করবেন, comments দেবেন এবং applicable action নির্বাচন করবেন।
+</p>
+
+<h3>APP Publish</h3>
+<p>
+Approval সম্পন্ন হওয়ার পর PE user APP menu থেকে My APP / Search APP-এ গিয়ে সংশ্লিষ্ট APP খুঁজে system-এর Publish action সম্পন্ন করবেন।
+</p>
+
+<div class="instruction">
+APP তৈরি, Approval এবং Publication — এই তিনটি পৃথক ধাপ। শুধু APP তৈরি করলেই procurement plan public হয়ে যায় না।
+</div>
+</div>
+
+<div class="card">
+<h2>Quick Checklist</h2>
+<ul>
+<li>☐ Correct Budget Type & Financial Year</li>
+<li>☐ Correct APP Code</li>
+<li>☐ Correct Procurement Nature</li>
+<li>☐ Correct Package No. & Description</li>
+<li>☐ Lot Description, Quantity, Unit & Estimated Cost verified</li>
+<li>☐ Category, Approving Authority & Procurement Method verified</li>
+<li>☐ Package Dates checked</li>
+<li>☐ Submit, Approval & Publish status confirmed</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Reference</h2>
+<p>
+Training guide prepared using the e-GP Procuring Entity User Manual and the user-provided Create APP screenshot.
+</p>
+<p>
+<a href="https://www.eprocure.gov.bd/" target="_blank">Open Official e-GP Portal →</a>
+</p>
+</div>
+
+</main>
+
+<footer>
+e-GP Masterclass Bangladesh | Bangladesh Coast Guard<br>
+Learn Today · Procure Better Tomorrow
+</footer>
+
+</body>
+</html>
